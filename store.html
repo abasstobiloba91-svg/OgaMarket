@@ -23,20 +23,63 @@
     tailwind.config = {
       theme: {
         extend: {
-          colors: { brandGreen: '#085A36', brandGreenDark: '#053E25', brandGold: '#F2A900', brandRed: '#D9381E', surfaceBg: '#F0F4F2' },
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], body: ['"Inter"', 'sans-serif'] }
+          colors: {
+            brandGreen: '#085A36',
+            brandGreenDark: '#053E25',
+            brandGold: '#F2A900',
+            brandRed: '#D9381E',
+            surfaceBg: '#F0F4F2'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif']
+          }
         }
       }
     }
   </script>
   <style>
-    input, select, textarea, button { font-size: 16px !important; }
-    .glass-panel { background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 8px 32px 0 rgba(8, 90, 54, 0.1); }
-    .glass-card { background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 24px -5px rgba(8, 90, 54, 0.08); transition: transform 0.2s; }
-    .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.9); border-bottom: 1px solid rgba(255, 255, 255, 0.9); }
-    .bg-blob-1 { position: fixed; top: -10%; left: -10%; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(8,90,54,0.15) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; z-index: -1; pointer-events: none; }
-    @keyframes badgePop { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
-    .badge-pop { animation: badgePop 0.25s ease-in-out; }
+    input, select, textarea, button {
+      font-size: 16px !important;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 32px 0 rgba(8, 90, 54, 0.1);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 24px -5px rgba(8, 90, 54, 0.08);
+      transition: transform 0.2s;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .bg-blob-1 {
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(8, 90, 54, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop {
+      animation: badgePop 0.25s ease-in-out;
+    }
   </style>
 </head>
 <body class="bg-surfaceBg text-slate-800 antialiased font-sans relative overflow-x-hidden min-h-screen pb-24 sm:pb-0">
@@ -92,14 +135,16 @@
     <section id="productGrid" aria-label="Products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></section>
   </main>
 
-  <!-- LEAD CAPTURE (DISCOUNT) MODAL -->
+  <!-- LEAD CAPTURE (DISCOUNT) MODAL — CLEAN SVG ICON -->
   <div id="discountModal" role="dialog" aria-modal="true" aria-labelledby="discountTitle" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl relative">
       <button type="button" onclick="skipDiscount()" aria-label="Close voucher popup" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 font-bold text-2xl cursor-pointer leading-none">&times;</button>
-      <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-        <span class="text-3xl" aria-hidden="true">🎁</span>
+      <div class="w-16 h-16 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brandGreen">
+        <svg class="w-8 h-8 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+        </svg>
       </div>
-      <h2 id="discountTitle" class="text-2xl font-extrabold mb-2 text-slate-900">Get &#8358;500 Off!</h2>
+      <h2 id="discountTitle" class="text-2xl font-extrabold mb-2 text-slate-900">Get &#8358;500 Off</h2>
       <p class="text-sm text-slate-600 mb-6">Enter your details to unlock your first-timer market discount voucher.</p>
       <form id="discountForm" onsubmit="handleDiscountSubmit(event)" class="space-y-4">
         <div>
@@ -125,7 +170,6 @@
       <p id="detailsGauge" class="text-xs text-slate-500 mb-2"></p>
       <p id="detailsPrice" class="text-lg font-extrabold font-mono text-brandGreen mb-4"></p>
 
-      <!-- VARIANT / COMBO PICKER -->
       <div id="detailsVariantsWrap" class="hidden mb-5">
         <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Choose Option / Combo Size</p>
         <div id="detailsVariantsList" class="grid grid-cols-1 gap-2"></div>
@@ -159,11 +203,12 @@
     </div>
   </div>
 
-  <!-- CHECKOUT MODAL -->
+  <!-- CHECKOUT MODAL WITH MANUAL BANK TRANSFER & PAYSTACK -->
   <div id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutHeading" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
-    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 text-left my-8 shadow-2xl relative bg-white">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 text-left my-8 shadow-2xl relative bg-white max-h-[92vh] overflow-y-auto">
       <button type="button" onclick="closeCheckout()" aria-label="Close checkout" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 font-bold text-2xl cursor-pointer leading-none">&times;</button>
-      <h2 id="checkoutHeading" class="text-xl font-extrabold mb-4 text-slate-900">Delivery Details</h2>
+      <h2 id="checkoutHeading" class="text-xl font-extrabold mb-4 text-slate-900">Delivery &amp; Payment</h2>
+
       <form id="checkoutForm" onsubmit="handleCheckout(event)" class="space-y-4">
         <div>
           <label for="custName" class="sr-only">Full Name</label>
@@ -183,10 +228,10 @@
         </div>
         <div>
           <label for="custAddress" class="sr-only">Full Delivery Address</label>
-          <textarea id="custAddress" required placeholder="Full Delivery Address" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" rows="3"></textarea>
+          <textarea id="custAddress" required placeholder="Full Delivery Address" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" rows="2"></textarea>
         </div>
 
-        <!-- SINGLE-USE PROMO VOUCHER SECTION -->
+        <!-- PROMO VOUCHER -->
         <div class="pt-2 border-t border-slate-100">
           <label for="promoCodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Promo Voucher</label>
           <div class="flex gap-2">
@@ -196,7 +241,7 @@
           <p id="promoFeedback" class="text-xs mt-1.5 hidden"></p>
         </div>
 
-        <!-- LIVE BACKEND FEE BREAKDOWN -->
+        <!-- FEE BREAKDOWN -->
         <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2 text-sm">
           <div class="flex justify-between text-slate-600">
             <span>Items Subtotal</span>
@@ -220,8 +265,104 @@
           </div>
         </div>
 
-        <button id="submitOrderBtn" type="submit" class="w-full bg-brandGreen text-white py-4 rounded-xl font-bold shadow-md cursor-pointer active:scale-95 transition">Pay with Paystack</button>
+        <!-- PAYMENT METHOD SELECTOR -->
+        <div id="paymentMethodSelectorWrap" class="pt-2 border-t border-slate-100">
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Select Payment Method</span>
+          <div id="paymentMethodTabs" class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="payTabTransfer"
+              onclick="selectPaymentMethod('TRANSFER')"
+              class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl border-2 border-brandGreen bg-emerald-50/70 text-brandGreen font-bold text-xs cursor-pointer transition"
+            >
+              <svg class="w-4 h-4 flex-shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path></svg>
+              <span>Bank Transfer</span>
+            </button>
+
+            <button
+              type="button"
+              id="payTabPaystack"
+              onclick="selectPaymentMethod('PAYSTACK')"
+              class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs cursor-pointer transition"
+            >
+              <svg class="w-4 h-4 flex-shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+              <span>Instant Card / Paystack</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MANUAL BANK TRANSFER PANEL + PROOF UPLOAD -->
+        <div id="manualTransferPanel" class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-brandGreen">Transfer Exact Total To</p>
+              <p id="displayBankName" class="text-sm font-extrabold text-slate-900 mt-0.5">Moniepoint MFB</p>
+              <p id="displayAccountName" class="text-xs font-semibold text-slate-600">OgaMarket Logistics</p>
+            </div>
+            <button
+              type="button"
+              id="copyAcctBtn"
+              onclick="copyBankAccountNumber()"
+              class="inline-flex items-center gap-1.5 bg-white border border-emerald-200 hover:border-brandGreen text-brandGreen px-3 py-1.5 rounded-xl text-xs font-extrabold shadow-sm cursor-pointer active:scale-95 transition"
+            >
+              <svg id="copyIconClipboard" class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              <svg id="copyIconCheck" class="w-3.5 h-3.5 pointer-events-none hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              <span id="copyAcctBtnLabel">Copy Number</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl px-4 py-2.5 border border-emerald-200/80 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400 uppercase">Account No.</span>
+            <span id="displayAccountNumber" class="font-mono text-lg font-extrabold text-slate-900 tracking-wider">0000000000</span>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold text-slate-700 mb-1.5">Upload Transfer Receipt / Screenshot</span>
+            <div
+              onclick="document.getElementById('paymentProofInput').click()"
+              class="bg-white border-2 border-dashed border-emerald-300 hover:border-brandGreen rounded-xl p-3.5 text-center cursor-pointer transition"
+            >
+              <div id="proofPreviewWrap" class="hidden items-center justify-center gap-3">
+                <img id="proofThumbImg" src="" alt="Payment receipt preview" class="h-14 w-14 rounded-lg object-cover border border-slate-200 hidden" />
+                <div id="proofPdfBadge" class="hidden w-12 h-12 rounded-lg bg-emerald-50 text-brandGreen items-center justify-center">
+                  <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <div class="text-left min-w-0 flex-1">
+                  <p id="proofFileName" class="text-xs font-bold text-slate-800 truncate"></p>
+                  <p class="text-[11px] text-brandGreen font-semibold">Tap to change receipt</p>
+                </div>
+              </div>
+
+              <div id="proofUploadPrompt" class="flex flex-col items-center justify-center py-1">
+                <svg class="w-6 h-6 text-brandGreen mb-1 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                <span class="text-xs font-bold text-slate-700">Tap to upload payment proof (Image or PDF)</span>
+              </div>
+
+              <label for="paymentProofInput" class="sr-only">Upload payment proof</label>
+              <input type="file" id="paymentProofInput" accept="image/*,application/pdf" class="hidden" onchange="handleProofFileSelect(event)" />
+            </div>
+          </div>
+        </div>
+
+        <button id="submitOrderBtn" type="submit" class="w-full bg-brandGreen text-white py-4 rounded-xl font-bold shadow-md cursor-pointer active:scale-95 transition">
+          Submit Order &amp; Payment Proof
+        </button>
       </form>
+    </div>
+  </div>
+
+  <!-- TRANSFER SUBMITTED CONFIRMATION MODAL -->
+  <div id="transferSuccessModal" role="dialog" aria-modal="true" aria-labelledby="transferSuccessTitle" class="fixed inset-0 z-[115] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brandGreen to-brandGold"></div>
+      <div class="w-14 h-14 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-center mx-auto mb-4 text-brandGreen">
+        <svg class="w-8 h-8 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+      </div>
+      <h3 id="transferSuccessTitle" class="text-xl font-extrabold text-slate-900 mb-2">Payment Proof Received</h3>
+      <p id="transferSuccessText" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <a id="transferTrackLink" href="track" class="block w-full bg-brandGreen hover:bg-brandGreenDark text-white py-3.5 rounded-xl font-bold shadow-sm cursor-pointer transition">
+        Track Order Status
+      </a>
     </div>
   </div>
 
@@ -259,8 +400,14 @@
 
     let appliedDiscount = 0;
     let validatedPromoCode = null;
+    let selectedPaymentMethod = 'TRANSFER';
 
     let storeSettings = {
+      bank_name: 'Moniepoint MFB',
+      bank_account_number: '0000000000',
+      bank_account_name: 'OgaMarket Logistics',
+      enable_manual_transfer: true,
+      enable_paystack: true,
       order_markup_percent: 0,
       order_markup_label: 'Market Sourcing & Packaging',
       delivery_zones: [
@@ -299,6 +446,7 @@
     async function init() {
       await Promise.all([fetchStoreSettings(), fetchProducts()]);
       populateDeliveryZones();
+      applyPaymentSettingsUI();
       updateCartUI();
 
       const knownEmail = localStorage.getItem('oga_user_email');
@@ -310,11 +458,119 @@
     async function fetchStoreSettings() {
       const { data } = await db.from('store_settings').select('*').eq('id', 1).maybeSingle();
       if (data) {
+        storeSettings.bank_name = data.bank_name || storeSettings.bank_name;
+        storeSettings.bank_account_number = data.bank_account_number || storeSettings.bank_account_number;
+        storeSettings.bank_account_name = data.bank_account_name || storeSettings.bank_account_name;
+        storeSettings.enable_manual_transfer = data.enable_manual_transfer !== false;
+        storeSettings.enable_paystack = data.enable_paystack !== false;
         storeSettings.order_markup_percent = Number(data.order_markup_percent) || 0;
         storeSettings.order_markup_label = data.order_markup_label || 'Market Sourcing & Packaging';
         if (Array.isArray(data.delivery_zones) && data.delivery_zones.length > 0) {
           storeSettings.delivery_zones = data.delivery_zones;
         }
+      }
+    }
+
+    function applyPaymentSettingsUI() {
+      document.getElementById('displayBankName').innerText = storeSettings.bank_name;
+      document.getElementById('displayAccountNumber').innerText = storeSettings.bank_account_number;
+      document.getElementById('displayAccountName').innerText = storeSettings.bank_account_name;
+
+      const tabTransfer = document.getElementById('payTabTransfer');
+      const tabPaystack = document.getElementById('payTabPaystack');
+      const tabsGrid = document.getElementById('paymentMethodTabs');
+
+      tabTransfer.classList.toggle('hidden', !storeSettings.enable_manual_transfer);
+      tabPaystack.classList.toggle('hidden', !storeSettings.enable_paystack);
+
+      if (storeSettings.enable_manual_transfer && storeSettings.enable_paystack) {
+        tabsGrid.className = 'grid grid-cols-2 gap-2.5';
+        selectPaymentMethod('TRANSFER');
+      } else if (storeSettings.enable_manual_transfer) {
+        tabsGrid.className = 'grid grid-cols-1 gap-2.5';
+        selectPaymentMethod('TRANSFER');
+      } else {
+        tabsGrid.className = 'grid grid-cols-1 gap-2.5';
+        selectPaymentMethod('PAYSTACK');
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      const tabTransfer = document.getElementById('payTabTransfer');
+      const tabPaystack = document.getElementById('payTabPaystack');
+      const manualPanel = document.getElementById('manualTransferPanel');
+
+      const activeClass = 'flex items-center justify-center gap-2 py-3 px-3 rounded-xl border-2 border-brandGreen bg-emerald-50/70 text-brandGreen font-bold text-xs cursor-pointer transition';
+      const inactiveClass = 'flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs cursor-pointer transition';
+
+      if (method === 'TRANSFER') {
+        tabTransfer.className = activeClass + (storeSettings.enable_manual_transfer ? '' : ' hidden');
+        tabPaystack.className = inactiveClass + (storeSettings.enable_paystack ? '' : ' hidden');
+        manualPanel.classList.remove('hidden');
+      } else {
+        tabPaystack.className = activeClass + (storeSettings.enable_paystack ? '' : ' hidden');
+        tabTransfer.className = inactiveClass + (storeSettings.enable_manual_transfer ? '' : ' hidden');
+        manualPanel.classList.add('hidden');
+      }
+
+      refreshCheckoutBreakdown();
+    }
+
+    async function copyBankAccountNumber() {
+      try {
+        await navigator.clipboard.writeText(storeSettings.bank_account_number);
+        document.getElementById('copyIconClipboard').classList.add('hidden');
+        document.getElementById('copyIconCheck').classList.remove('hidden');
+        document.getElementById('copyAcctBtnLabel').innerText = 'Copied';
+        setTimeout(() => {
+          document.getElementById('copyIconCheck').classList.add('hidden');
+          document.getElementById('copyIconClipboard').classList.remove('hidden');
+          document.getElementById('copyAcctBtnLabel').innerText = 'Copy Number';
+        }, 2000);
+      } catch (_) {
+        showAlert('Account Number', storeSettings.bank_account_number);
+      }
+    }
+
+    function handleProofFileSelect(event) {
+      const file = event.target.files[0];
+      const previewWrap = document.getElementById('proofPreviewWrap');
+      const promptWrap = document.getElementById('proofUploadPrompt');
+      const thumbImg = document.getElementById('proofThumbImg');
+      const pdfBadge = document.getElementById('proofPdfBadge');
+
+      if (!file) {
+        previewWrap.classList.add('hidden');
+        previewWrap.classList.remove('flex');
+        promptWrap.classList.remove('hidden');
+        return;
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        event.target.value = '';
+        showAlert('File Too Large', 'Please select a receipt image or PDF smaller than 8 MB.', true);
+        return;
+      }
+
+      document.getElementById('proofFileName').innerText = file.name;
+      promptWrap.classList.add('hidden');
+      previewWrap.classList.remove('hidden');
+      previewWrap.classList.add('flex');
+
+      if (file.type === 'application/pdf') {
+        thumbImg.classList.add('hidden');
+        pdfBadge.classList.remove('hidden');
+        pdfBadge.classList.add('flex');
+      } else {
+        pdfBadge.classList.add('hidden');
+        pdfBadge.classList.remove('flex');
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          thumbImg.src = ev.target.result;
+          thumbImg.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
       }
     }
 
@@ -333,7 +589,7 @@
       } else {
         catalog = data || [];
         if (catalog.length === 0) {
-          document.getElementById('productGrid').innerHTML = '<p class="col-span-full text-center text-slate-500 py-10">Store is currently empty. Check back later!</p>';
+          document.getElementById('productGrid').innerHTML = '<p class="col-span-full text-center text-slate-500 py-10">Store is currently empty. Check back later.</p>';
         } else {
           renderProducts();
         }
@@ -439,7 +695,7 @@
       document.getElementById('discountModal').classList.add('hidden');
       document.getElementById('discountModal').classList.remove('flex');
 
-      showAlert('Voucher Dispatched! 🎉', 'Welcome to OgaMarket! Your single-use ₦500 voucher has been generated and sent to ' + email);
+      showAlert('Voucher Dispatched', 'Welcome to OgaMarket. Your single-use ₦500 voucher has been generated and sent to ' + email);
 
       if (pendingCartAction) {
         executeAddToCart(pendingCartAction.productId, pendingCartAction.variantId);
@@ -577,7 +833,11 @@
       document.getElementById('coTotalPayable').innerHTML = '&#8358;' + calc.finalPayable.toLocaleString();
       const submitBtn = document.getElementById('submitOrderBtn');
       if (!submitBtn.disabled) {
-        submitBtn.innerHTML = `Pay &#8358;${calc.finalPayable.toLocaleString()} with Paystack`;
+        if (selectedPaymentMethod === 'TRANSFER') {
+          submitBtn.innerHTML = `Submit &#8358;${calc.finalPayable.toLocaleString()} Transfer Proof`;
+        } else {
+          submitBtn.innerHTML = `Pay &#8358;${calc.finalPayable.toLocaleString()} with Paystack`;
+        }
       }
     }
 
@@ -663,7 +923,7 @@
 
       appliedDiscount = Number(data.discount_amount);
       validatedPromoCode = data.code;
-      feedback.innerText = `Promo code applied! ₦${appliedDiscount.toLocaleString()} deducted.`;
+      feedback.innerText = `Promo code applied: ₦${appliedDiscount.toLocaleString()} deducted.`;
       feedback.className = 'text-xs mt-1.5 block text-brandGreen font-bold';
       updateCartUI();
     }
@@ -786,26 +1046,124 @@
       document.getElementById('checkoutModal').classList.remove('flex');
     }
 
-    function handleCheckout(e) {
+    async function handleCheckout(e) {
       e.preventDefault();
-      const btn = document.getElementById('submitOrderBtn');
-
       const email = document.getElementById('custEmail').value.trim().toLowerCase();
       const name = document.getElementById('custName').value.trim();
       const whatsapp = document.getElementById('custWhatsApp').value.trim();
       const address = document.getElementById('custAddress').value.trim();
-
       const calc = getOrderCalculations();
 
+      if (!localStorage.getItem('oga_user_email')) {
+        localStorage.setItem('oga_user_email', email);
+        localStorage.setItem('oga_user_name', name);
+        db.from('customers').upsert([{ email: email, first_name: name }]).then();
+      }
+
+      if (selectedPaymentMethod === 'TRANSFER') {
+        await submitManualTransferOrder({ email, name, whatsapp, address, calc });
+      } else {
+        launchPaystackOrder({ email, name, whatsapp, address, calc });
+      }
+    }
+
+    async function submitManualTransferOrder(orderDetails) {
+      const proofFile = document.getElementById('paymentProofInput').files[0];
+      if (!proofFile) {
+        showAlert('Payment Proof Required', 'Please upload a screenshot or receipt of your bank transfer before submitting.', true);
+        return;
+      }
+
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true;
+      btn.innerHTML = `
+        <span class="flex items-center justify-center gap-2">
+          <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <span>Uploading Receipt &amp; Creating Order...</span>
+        </span>
+      `;
+
+      try {
+        const ext = (proofFile.name.split('.').pop() || 'png').toLowerCase();
+        const filePath = `proofs/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+        const { error: uploadErr } = await db.storage.from('payment-proofs').upload(filePath, proofFile);
+        if (uploadErr) throw new Error(uploadErr.message);
+
+        const { data: publicUrlData } = db.storage.from('payment-proofs').getPublicUrl(filePath);
+        const proofUrl = publicUrlData.publicUrl;
+
+        const { calc } = orderDetails;
+        const orderRef = '#OGA-' + Math.floor(10000 + Math.random() * 90000);
+
+        const newOrder = {
+          order_ref: orderRef,
+          email: orderDetails.email,
+          customer_name: orderDetails.name,
+          whatsapp: orderDetails.whatsapp,
+          destination: calc.selectedZone.label,
+          delivery_address: orderDetails.address,
+          items: cart,
+          subtotal_amount: calc.subtotal,
+          order_markup_percent: calc.markupPercent,
+          order_markup_amount: calc.markupAmount,
+          delivery_fee: calc.deliveryFee,
+          total_amount: calc.finalPayable,
+          status: 'Awaiting Payment Approval',
+          payment_method: 'Bank Transfer',
+          payment_status: 'Awaiting Verification',
+          payment_proof_url: proofUrl,
+          discount_applied: appliedDiscount,
+          promo_code: validatedPromoCode
+        };
+
+        const { error: insertErr } = await db.from('orders').insert([newOrder]);
+        if (insertErr) throw new Error(insertErr.message);
+
+        if (validatedPromoCode) {
+          await db.from('promo_codes').update({ is_used: true, used_at: new Date().toISOString() }).eq('code', validatedPromoCode);
+        }
+        await db.from('abandoned_carts').delete().eq('email', orderDetails.email);
+
+        cart = [];
+        appliedDiscount = 0;
+        validatedPromoCode = null;
+        saveCart();
+        updateCartUI();
+        renderProducts();
+        closeCheckout();
+
+        document.getElementById('transferSuccessText').innerText =
+          `Order ${orderRef} has been logged with your transfer receipt. Once our team confirms your payment, you will receive an automated Payment Approved email at ${orderDetails.email}.`;
+        document.getElementById('transferTrackLink').href = 'track?email=' + encodeURIComponent(orderDetails.email);
+
+        const successModal = document.getElementById('transferSuccessModal');
+        successModal.classList.remove('hidden');
+        successModal.classList.add('flex');
+      } catch (err) {
+        showAlert('Submission Error', err.message || 'Could not upload payment proof.', true);
+      } finally {
+        btn.disabled = false;
+        refreshCheckoutBreakdown();
+      }
+    }
+
+    function launchPaystackOrder(orderDetails) {
+      const btn = document.getElementById('submitOrderBtn');
+      const { calc } = orderDetails;
+
       if (typeof PaystackPop === 'undefined') {
-        showAlert('Connection Error', 'Paystack failed to load. Please check your internet connection.', true);
+        showAlert('Connection Error', 'Paystack failed to load. Please check your internet connection or use Bank Transfer.', true);
         return;
       }
 
       btn.disabled = true;
       btn.innerHTML = `
         <span class="flex items-center justify-center gap-2">
-          <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
@@ -814,26 +1172,20 @@
       `;
 
       try {
-        if (!localStorage.getItem('oga_user_email')) {
-          localStorage.setItem('oga_user_email', email);
-          localStorage.setItem('oga_user_name', name);
-          db.from('customers').upsert([{ email: email, first_name: name }]).then();
-        }
-
         const handler = PaystackPop.setup({
           key: PAYSTACK_PUBLIC_KEY,
-          email: email,
+          email: orderDetails.email,
           amount: Math.round(calc.finalPayable * 100),
           currency: 'NGN',
           metadata: {
             custom_fields: [
-              { display_name: 'Customer Name', variable_name: 'customer_name', value: name },
-              { display_name: 'WhatsApp Number', variable_name: 'whatsapp', value: whatsapp },
+              { display_name: 'Customer Name', variable_name: 'customer_name', value: orderDetails.name },
+              { display_name: 'WhatsApp Number', variable_name: 'whatsapp', value: orderDetails.whatsapp },
               { display_name: 'Delivery Zone', variable_name: 'delivery_zone', value: calc.selectedZone.label }
             ]
           },
           callback: function(response) {
-            onPaystackSuccess(response, { email, name, whatsapp, address, calc });
+            onPaystackSuccess(response, orderDetails);
           },
           onClose: function() {
             btn.disabled = false;
@@ -869,8 +1221,10 @@
         delivery_fee: calc.deliveryFee,
         total_amount: calc.finalPayable,
         status: 'Sourcing in Market',
+        payment_method: 'Paystack',
         payment_status: 'Paid',
         payment_ref: response.reference,
+        emailed_statuses: ['Payment Approved'],
         discount_applied: appliedDiscount,
         promo_code: validatedPromoCode
       };
@@ -887,6 +1241,8 @@
       await db.from('abandoned_carts').delete().eq('email', orderDetails.email);
 
       cart = [];
+      appliedDiscount = 0;
+      validatedPromoCode = null;
       saveCart();
       updateCartUI();
       renderProducts();
