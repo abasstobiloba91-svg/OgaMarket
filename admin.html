@@ -31,133 +31,219 @@
   </style>
 </head>
 <body class="bg-surfaceBg text-slate-800 p-4 sm:p-8 font-sans min-h-screen flex flex-col items-center justify-center">
-  <div class="bg-blob-1"></div>
-  
-  <div id="adminLoginView" class="w-full max-w-sm glass-panel p-8 rounded-3xl text-center relative z-10 shadow-lg">
+  <div class="bg-blob-1" aria-hidden="true"></div>
+
+  <section id="adminLoginView" aria-labelledby="loginHeading" class="w-full max-w-sm glass-panel p-8 rounded-3xl text-center relative z-10 shadow-lg">
     <div class="flex justify-center mb-4">
-      <svg class="w-12 h-12 pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="w-12 h-12 pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle cx="50" cy="56" r="32" stroke="#085A36" stroke-width="12"></circle>
         <circle cx="50" cy="56" r="32" stroke="#F2A900" stroke-width="12" stroke-dasharray="10 6"></circle>
         <path d="M40 32C40 26 44 22 50 22C56 22 60 26 60 32" stroke="#085A36" stroke-width="4" stroke-linecap="round"></path>
         <path d="M28 26L36 12L50 20L64 12L72 26H28Z" fill="#085A36"></path>
       </svg>
     </div>
-    <h1 class="text-xl font-extrabold text-brandGreen mb-6">Staff Access Only</h1>
+    <h1 id="loginHeading" class="text-xl font-extrabold text-brandGreen mb-6">Staff Access Only</h1>
     <form onsubmit="handleAdminLogin(event)" class="space-y-4">
       <div class="relative text-left">
-        <input type="password" id="adminPassword" required placeholder="Security Key" class="w-full bg-white border border-slate-200 rounded-xl pl-4 pr-12 py-3 text-center"/>
+        <label for="adminPassword" class="sr-only">Security Key</label>
+        <input type="password" id="adminPassword" required placeholder="Security Key" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-center" />
       </div>
       <button type="submit" class="w-full bg-brandGreen text-white py-3.5 rounded-xl font-bold cursor-pointer hover:bg-brandGreenDark transition active:scale-95">Authenticate</button>
     </form>
-    <p class="text-xs text-slate-400 mt-4">Security Key: <span class="font-mono font-bold text-slate-600">oga2026</span></p>
-  </div>
+  </section>
 
-  <div id="adminDashboardView" class="max-w-6xl mx-auto glass-panel p-5 sm:p-8 rounded-3xl hidden relative z-10 w-full mb-10 shadow-lg">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4 border-b border-slate-200/60 pb-5">
+  <main id="adminDashboardView" class="max-w-6xl mx-auto glass-panel p-5 sm:p-8 rounded-3xl hidden relative z-10 w-full mb-10 shadow-lg">
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4 border-b border-slate-200/60 pb-5">
       <div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-brandGreen">Operations Dashboard</h1>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brandGreen">Operations Dashboard</h2>
         <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">OgaMarket Core Systems</p>
       </div>
       <div class="flex gap-2">
         <a href="store" class="text-xs bg-white border border-slate-200 hover:bg-slate-50 px-4 py-2 rounded-xl font-bold transition cursor-pointer flex items-center justify-center">Live Store</a>
-        <button onclick="logoutAdmin(true)" class="text-xs bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-xl font-bold transition cursor-pointer">Lock</button>
+        <button type="button" onclick="logoutAdmin(true)" class="text-xs bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-xl font-bold transition cursor-pointer">Lock</button>
       </div>
-    </div>
+    </header>
 
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-      <div class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
+    <section aria-label="Key Performance Metrics" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <article class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
         <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Live Products</span>
         <span class="text-2xl font-extrabold text-brandGreen mt-1" id="kpi-products">0</span>
-      </div>
-      <div class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
-        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Pending Orders</span>
+      </article>
+      <article class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Total Orders</span>
         <span class="text-2xl font-extrabold text-brandGold mt-1" id="kpi-orders">0</span>
-      </div>
-      <div class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
-        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Vendor Leads</span>
+      </article>
+      <article class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Customer Leads</span>
         <span class="text-2xl font-extrabold text-brandGreenDark mt-1" id="kpi-leads">0</span>
-      </div>
-      <div class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
-        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Total Sales</span>
+      </article>
+      <article class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Total Revenue</span>
         <span class="text-xl font-extrabold text-slate-900 mt-1 font-mono" id="kpi-sales">&#8358;0</span>
-      </div>
-    </div>
+      </article>
+    </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div class="lg:col-span-2 space-y-8">
-        <div>
-          <h2 class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2"><svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2H-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg> Active Pipeline</h2>
-          <div id="ordersContainer" class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm space-y-3 max-h-96 overflow-y-auto">
+        <!-- ACTIVE ORDER PIPELINE -->
+        <section aria-labelledby="pipelineHeading">
+          <h3 id="pipelineHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2H-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+            Active Order Pipeline
+          </h3>
+          <div id="ordersContainer" class="bg-white/80 rounded-2xl p-4 border border-white shadow-sm space-y-4 max-h-[32rem] overflow-y-auto">
             <p class="text-xs text-slate-400">Loading orders...</p>
           </div>
-        </div>
+        </section>
+
+        <!-- BACKEND CHECKOUT RULES: TRANSPORT FEES & ORDER MARKUP % -->
+        <section aria-labelledby="checkoutRulesHeading">
+          <h3 id="checkoutRulesHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+            Backend Checkout Rules (Transport &amp; Order Markup)
+          </h3>
+          <form id="settingsForm" onsubmit="saveStoreSettings(event)" class="bg-white/95 rounded-2xl p-5 border border-white shadow-md space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <label for="globalOrderMarkup" class="block text-xs font-bold text-slate-600 mb-1">Order Markup % (Every Order)</label>
+                <input type="number" step="0.1" min="0" id="globalOrderMarkup" placeholder="e.g. 10" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono font-bold text-slate-900" />
+                <p class="text-[11px] text-slate-400 mt-1">Added automatically to order subtotal (set 0 for none).</p>
+              </div>
+              <div>
+                <label for="globalMarkupLabel" class="block text-xs font-bold text-slate-600 mb-1">Checkout Line Label</label>
+                <input type="text" id="globalMarkupLabel" placeholder="Market Sourcing & Packaging" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900" />
+                <p class="text-[11px] text-slate-400 mt-1">How this percentage fee appears to customers.</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Transportation Zones &amp; Fees (&#8358;)</span>
+                <button type="button" onclick="addDeliveryZoneRow()" class="text-xs font-bold text-brandGreen hover:underline cursor-pointer">+ Add Zone</button>
+              </div>
+              <div id="deliveryZonesContainer" class="space-y-2"></div>
+            </div>
+
+            <button id="saveSettingsBtn" type="submit" class="w-full bg-brandGreen text-white py-3 rounded-xl font-bold shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95">
+              Save Transport &amp; Markup Rules
+            </button>
+          </form>
+        </section>
 
         <!-- CUSTOMER NEWSLETTER BROADCAST SECTION -->
-        <div>
-          <h2 class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2">
-            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        <section aria-labelledby="newsletterHeading">
+          <h3 id="newsletterHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
             Customer Newsletter Broadcast
-          </h2>
+          </h3>
           <div class="bg-white/95 rounded-2xl p-5 border border-white shadow-md">
-            <p class="text-xs text-slate-500 mb-4">Send instant market updates, price changes, or announcements directly to all registered customer emails.</p>
+            <p class="text-xs text-slate-500 mb-4">Send instant market updates, combo deals, or announcements to all registered customer emails.</p>
             <form id="newsletterForm" onsubmit="handleSendNewsletter(event)" class="space-y-3">
-              <input type="text" id="nlSubject" required placeholder="Subject (e.g. Fresh Abuja Yam Batches Just Landed! 🍠)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-brandGreen" />
-              <textarea id="nlMessage" required placeholder="Write your email broadcast message here..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-brandGreen" rows="4"></textarea>
-              <button id="sendNlBtn" type="submit" class="w-full bg-brandGreen text-white py-3 rounded-lg font-bold text-sm shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95 flex items-center justify-center gap-2">
+              <div>
+                <label for="nlSubject" class="sr-only">Email Subject</label>
+                <input type="text" id="nlSubject" required placeholder="Subject (e.g. Weekend Soup Combos Just Landed!)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-brandGreen" />
+              </div>
+              <div>
+                <label for="nlMessage" class="sr-only">Email Message</label>
+                <textarea id="nlMessage" required placeholder="Write your email broadcast message here..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-brandGreen" rows="4"></textarea>
+              </div>
+              <button id="sendNlBtn" type="submit" class="w-full bg-brandGreen text-white py-3 rounded-lg font-bold shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95 flex items-center justify-center gap-2">
                 <span>Send Broadcast to All Leads</span>
               </button>
             </form>
           </div>
-        </div>
+        </section>
       </div>
 
       <div class="space-y-8">
-        <div class="bg-white/95 rounded-2xl p-5 border border-white shadow-md">
-          <h2 class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-4 flex items-center gap-2"><svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg> Add New Product</h2>
+        <!-- ADD NEW PRODUCT / COMBO / VARIANTS -->
+        <section aria-labelledby="addProductHeading" class="bg-white/95 rounded-2xl p-5 border border-white shadow-md">
+          <h3 id="addProductHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            Add Product or Combo
+          </h3>
           <form id="addProductForm" onsubmit="handleProductUpload(event)" class="space-y-3">
             <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center cursor-pointer hover:bg-slate-50 transition" onclick="document.getElementById('imgUpload').click()">
-              <div id="imgPreviewContainer" class="hidden mb-2 flex gap-2 overflow-x-auto no-scrollbar"></div>
+              <div id="imgPreviewContainer" class="hidden mb-2 flex gap-2 overflow-x-auto"></div>
               <div id="imgUploadText">
-                <svg class="w-6 h-6 text-brandGreen mx-auto mb-1 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <svg class="w-6 h-6 text-brandGreen mx-auto mb-1 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                 <span class="text-xs font-bold text-slate-500">Tap to select photos</span>
               </div>
-              <input type="file" id="imgUpload" accept="image/*" multiple class="hidden" onchange="previewImages(event)"/>
+              <label for="imgUpload" class="sr-only">Upload Product Photos</label>
+              <input type="file" id="imgUpload" accept="image/*" multiple class="hidden" onchange="previewImages(event)" />
             </div>
-            <input type="text" id="newProdName" required placeholder="Product Name (e.g. Iron Beans)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm"/>
-            <textarea id="newProdDesc" required placeholder="Product Details & Description..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm" rows="3"></textarea>
+
+            <div>
+              <label for="newProdName" class="sr-only">Product or Combo Name</label>
+              <input type="text" id="newProdName" required placeholder="Name (e.g. Egusi Soup Combo or Iron Beans)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2" />
+            </div>
+
+            <div>
+              <label for="newProdDesc" class="sr-only">Product Description</label>
+              <textarea id="newProdDesc" required placeholder="Details & items included..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2" rows="3"></textarea>
+            </div>
+
             <div class="flex gap-2">
-              <select id="newProdCategory" class="w-1/2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600">
-                <option value="SWALLOWS">Grains/Tubers</option>
-                <option value="SOUPS">Soups/Spices</option>
-              </select>
-              <input type="text" id="newProdGauge" required placeholder="Gauge (e.g. 1 Derica)" class="w-1/2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm"/>
+              <div class="w-1/2">
+                <label for="newProdCategory" class="sr-only">Category</label>
+                <select id="newProdCategory" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-semibold text-slate-600">
+                  <option value="SWALLOWS">Grains/Tubers</option>
+                  <option value="SOUPS">Soups/Spices</option>
+                  <option value="COMBOS">Combos &amp; Bundles</option>
+                </select>
+              </div>
+              <div class="w-1/2">
+                <label for="newProdGauge" class="sr-only">Base Unit or Gauge</label>
+                <input type="text" id="newProdGauge" required placeholder="Base Gauge (e.g. 1 Derica)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2" />
+              </div>
             </div>
+
             <div class="grid grid-cols-2 gap-2">
-              <input type="number" id="newProdCost" placeholder="Cost Price (₦)" oninput="calcNewProdPrice()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm font-mono"/>
-              <input type="number" id="newProdMarkup" value="25" placeholder="Markup %" oninput="calcNewProdPrice()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm font-mono"/>
+              <div>
+                <label for="newProdCost" class="sr-only">Base Cost Price</label>
+                <input type="number" id="newProdCost" placeholder="Cost Price (₦)" oninput="calcNewProdPrice()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono" />
+              </div>
+              <div>
+                <label for="newProdMarkup" class="sr-only">Base Markup Percent</label>
+                <input type="number" id="newProdMarkup" value="25" placeholder="Markup %" oninput="calcNewProdPrice()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono" />
+              </div>
             </div>
+
             <div class="flex gap-2 items-center">
               <span class="font-bold text-slate-500">&#8358;</span>
-              <input type="number" id="newProdPrice" required placeholder="Retail Selling Price" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm font-mono font-bold"/>
+              <label for="newProdPrice" class="sr-only">Retail Selling Price</label>
+              <input type="number" id="newProdPrice" required placeholder="Base Retail Price" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono font-bold" />
             </div>
-            <button id="uploadBtn" type="submit" class="w-full bg-brandGreen text-white py-3 rounded-lg font-bold text-sm mt-2 shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95">Publish to Store</button>
-          </form>
-        </div>
 
-        <div>
-          <h2 class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3">Live Pricing & Margins (&#8358;)</h2>
-          <ul id="adminInv" class="bg-white/80 rounded-2xl p-3 border border-white shadow-sm divide-y divide-slate-100 space-y-2 max-h-96 overflow-y-auto"></ul>
-        </div>
+            <!-- DYNAMIC VARIANTS / COMBO TIERS BUILDER -->
+            <div class="pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-600 uppercase">Variants / Combo Options</span>
+                <button type="button" onclick="addNewVariantRow()" class="text-xs font-bold text-brandGreen hover:underline cursor-pointer">+ Add Option</button>
+              </div>
+              <p class="text-[11px] text-slate-400 mb-2">Add sizes or combo tiers (e.g. Mini Combo, Family Size, 1 Paint Bucket).</p>
+              <div id="newVariantsContainer" class="space-y-2"></div>
+            </div>
+
+            <button id="uploadBtn" type="submit" class="w-full bg-brandGreen text-white py-3 rounded-lg font-bold mt-2 shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95">Publish to Store</button>
+          </form>
+        </section>
+
+        <!-- LIVE INVENTORY, PRICING & VARIANT EDITOR -->
+        <section aria-labelledby="livePricingHeading">
+          <h3 id="livePricingHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3">Live Pricing, Variants &amp; Margins (&#8358;)</h3>
+          <ul id="adminInv" class="bg-white/80 rounded-2xl p-3 border border-white shadow-sm divide-y divide-slate-100 space-y-2 max-h-[34rem] overflow-y-auto"></ul>
+        </section>
       </div>
     </div>
-  </div>
+  </main>
 
-  <div id="customAlert" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div id="customAlert" role="dialog" aria-modal="true" aria-labelledby="alertTitle" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative overflow-hidden">
       <div id="alertTopBar" class="absolute top-0 left-0 w-full h-1.5 bg-brandGreen"></div>
-      <h3 id="alertTitle" class="text-xl font-extrabold mb-2 mt-2 text-slate-900">Notice</h3>
+      <h4 id="alertTitle" class="text-xl font-extrabold mb-2 mt-2 text-slate-900">Notice</h4>
       <p id="alertMessage" class="text-sm text-slate-600 mb-6 break-words">Message</p>
-      <button onclick="closeAlert()" class="w-full bg-brandGreen text-white py-3 rounded-xl font-bold shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95 mt-2">Got it</button>
+      <button type="button" onclick="closeAlert()" class="w-full bg-brandGreen text-white py-3 rounded-xl font-bold shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95 mt-2">Got it</button>
     </div>
   </div>
 
@@ -166,7 +252,24 @@
     const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBicnJ5c3licXdzcWR4dXVlZGNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1MzkwOTEsImV4cCI6MjEwOTExNTA5MX0.laJXb1cFo9uiZGydu4_eUCSGzecIkV6RZFmElm21KWM';
     const db = window.supabase.createClient(supabaseUrl, supabaseKey);
 
-    const ADMIN_SESSION_DURATION = 60 * 60 * 1000; // 1 Hour in milliseconds
+    const ADMIN_SESSION_DURATION = 60 * 60 * 1000;
+    let adminProductsCache = [];
+    let adminOrdersCache = [];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function calcRetail(cost, markup) {
+      const c = parseFloat(cost) || 0;
+      const m = parseFloat(markup) || 0;
+      return Math.round((c * (1 + m / 100)) / 10) * 10;
+    }
 
     function showAlert(title, message, isError = false) {
       document.getElementById('alertTitle').innerText = title;
@@ -176,7 +279,7 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
-    
+
     function closeAlert() {
       const modal = document.getElementById('customAlert');
       modal.classList.add('hidden');
@@ -185,12 +288,9 @@
 
     function checkAdminSession() {
       const authTimestamp = localStorage.getItem('oga_admin_auth_time');
-      if (authTimestamp) {
-        const elapsed = Date.now() - Number(authTimestamp);
-        if (elapsed < ADMIN_SESSION_DURATION) {
-          showDashboardView();
-          return;
-        }
+      if (authTimestamp && (Date.now() - Number(authTimestamp) < ADMIN_SESSION_DURATION)) {
+        showDashboardView();
+        return;
       }
       logoutAdmin(false);
     }
@@ -205,11 +305,11 @@
     function handleAdminLogin(e) {
       e.preventDefault();
       const pwd = document.getElementById('adminPassword').value.trim();
-      if(pwd === "oga2026") {
+      if (pwd === 'oga2026') {
         localStorage.setItem('oga_admin_auth_time', Date.now().toString());
         showDashboardView();
       } else {
-        showAlert("Access Denied", "Incorrect security key.", true);
+        showAlert('Access Denied', 'Incorrect security key.', true);
       }
     }
 
@@ -219,140 +319,273 @@
       document.getElementById('adminDashboardView').classList.add('hidden');
       document.getElementById('adminLoginView').classList.remove('hidden');
       document.body.classList.add('items-center', 'justify-center');
-      if (isManual) {
-        showAlert("Logged Out", "Admin session locked.");
-      }
+      if (isManual) showAlert('Logged Out', 'Admin session locked.');
     }
 
     async function fetchAdminData() {
+      // 1. Products
       const { data: prods } = await db.from('products').select('*').order('created_at', { ascending: false });
-      if(prods) {
+      if (prods) {
+        adminProductsCache = prods;
         document.getElementById('kpi-products').innerText = prods.length;
         renderAdminInventory(prods);
       }
 
+      // 2. Store Settings (Transport & Order Markup)
+      const { data: settings } = await db.from('store_settings').select('*').eq('id', 1).maybeSingle();
+      renderStoreSettings(settings);
+
+      // 3. Orders
       const { data: ords } = await db.from('orders').select('*').order('created_at', { ascending: false });
-      if(ords) {
+      if (ords) {
+        adminOrdersCache = ords;
         document.getElementById('kpi-orders').innerText = ords.length;
-        let total = 0;
-        const ctn = document.getElementById('ordersContainer');
-        if(ords.length === 0) {
-          ctn.innerHTML = '<p class="text-xs text-slate-400">No active orders yet.</p>';
-        } else {
-          ctn.innerHTML = ords.map(o => {
-             let orderTotal = 0;
-             if (o.items && Array.isArray(o.items)) {
-                orderTotal = o.items.reduce((acc, cur) => acc + (cur.price * cur.quantity), 0);
-             }
-             total += orderTotal;
-             return `
-             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-2 border-b border-slate-100 last:border-0 gap-2">
-               <div>
-                 <p class="font-bold text-sm">${o.order_ref} - ${o.customer_name || 'Customer'}</p>
-                 <p class="text-xs text-slate-500 mt-1">${o.email} ${o.payment_ref ? `<span class="text-emerald-700 font-bold ml-1">(Paid)</span>` : ''}</p>
-               </div>
-               <div class="flex gap-2 items-center">
-                 <span class="bg-amber-100 border border-amber-200 text-amber-800 font-bold text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full w-max">${o.status}</span>
-                 ${o.status !== 'Dispatched' ? `<button type="button" onclick="markDispatched('${o.id}')" class="bg-brandGreen text-white px-3 py-1 rounded text-xs font-bold cursor-pointer hover:bg-brandGreenDark active:scale-95">Dispatch</button>` : `<span class="text-xs text-slate-400 font-bold">Dispatched</span>`}
-               </div>
-             </div>`;
-          }).join('');
-        }
-        document.getElementById('kpi-sales').innerHTML = '&#8358;' + total.toLocaleString();
+        renderOrdersPipeline(ords);
       }
 
+      // 4. Leads
       const { count: leadCount } = await db.from('customers').select('*', { count: 'exact', head: true });
-      if(leadCount !== null) {
+      if (leadCount !== null) {
         document.getElementById('kpi-leads').innerText = leadCount;
+      }
+    }
+
+    // --- STORE SETTINGS: TRANSPORT ZONES & ORDER MARKUP ---
+    function renderStoreSettings(settings) {
+      const defaultZones = [
+        { id: 'lagos_mainland', label: 'Lagos Mainland Dispatch', fee: 2500 },
+        { id: 'lagos_island', label: 'Lagos Island Dispatch', fee: 3500 },
+        { id: 'interstate', label: 'Interstate Motor Park Waybill', fee: 6500 }
+      ];
+
+      const markup = settings ? Number(settings.order_markup_percent || 0) : 0;
+      const label = (settings && settings.order_markup_label) ? settings.order_markup_label : 'Market Sourcing & Packaging';
+      const zones = (settings && Array.isArray(settings.delivery_zones) && settings.delivery_zones.length > 0)
+        ? settings.delivery_zones
+        : defaultZones;
+
+      document.getElementById('globalOrderMarkup').value = markup;
+      document.getElementById('globalMarkupLabel').value = label;
+
+      const container = document.getElementById('deliveryZonesContainer');
+      container.innerHTML = '';
+      zones.forEach(z => addDeliveryZoneRow(z.label, z.fee, z.id));
+    }
+
+    function addDeliveryZoneRow(label = '', fee = '', existingId = '') {
+      const container = document.getElementById('deliveryZonesContainer');
+      const zoneId = existingId || ('zone_' + Date.now() + '_' + Math.floor(Math.random() * 1000));
+      const row = document.createElement('div');
+      row.className = 'zone-row flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200';
+      row.dataset.zoneId = zoneId;
+      row.innerHTML = `
+        <input type="text" required placeholder="Zone Name (e.g. Lagos Island)" value="${escapeHtml(label)}" class="zone-label flex-1 bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs font-semibold" />
+        <div class="flex items-center gap-1">
+          <span class="text-xs font-bold text-slate-400">&#8358;</span>
+          <input type="number" required min="0" placeholder="Fee" value="${escapeHtml(fee)}" class="zone-fee w-24 bg-white border border-slate-200 rounded px-2 py-1.5 font-mono text-xs font-bold" />
+        </div>
+        <button type="button" onclick="this.parentElement.remove()" class="text-slate-400 hover:text-brandRed font-bold px-2 cursor-pointer" aria-label="Remove zone">&times;</button>
+      `;
+      container.appendChild(row);
+    }
+
+    async function saveStoreSettings(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveSettingsBtn');
+      const markupPercent = parseFloat(document.getElementById('globalOrderMarkup').value) || 0;
+      const markupLabel = document.getElementById('globalMarkupLabel').value.trim() || 'Market Sourcing & Packaging';
+
+      const zoneRows = Array.from(document.querySelectorAll('#deliveryZonesContainer .zone-row'));
+      if (zoneRows.length === 0) {
+        showAlert('Missing Transport Zone', 'Please keep at least one delivery zone.', true);
+        return;
+      }
+
+      const zones = zoneRows.map(row => ({
+        id: row.dataset.zoneId,
+        label: row.querySelector('.zone-label').value.trim(),
+        fee: parseFloat(row.querySelector('.zone-fee').value) || 0
+      }));
+
+      btn.disabled = true;
+      btn.innerText = 'Saving Rules...';
+
+      const { error } = await db.from('store_settings').upsert([{
+        id: 1,
+        order_markup_percent: markupPercent,
+        order_markup_label: markupLabel,
+        delivery_zones: zones,
+        updated_at: new Date().toISOString()
+      }]);
+
+      btn.disabled = false;
+      btn.innerText = 'Save Transport & Markup Rules';
+
+      if (error) {
+        showAlert('Save Failed', error.message, true);
+      } else {
+        showAlert('Rules Updated', 'Live checkout transportation fees and order markup percentage have been updated.');
+      }
+    }
+
+    // --- ORDERS PIPELINE & PER-ORDER FEE ADJUSTMENT ---
+    function renderOrdersPipeline(ords) {
+      const ctn = document.getElementById('ordersContainer');
+      let revenueTotal = 0;
+
+      if (ords.length === 0) {
+        ctn.innerHTML = '<p class="text-xs text-slate-400">No active orders yet.</p>';
+        document.getElementById('kpi-sales').innerHTML = '&#8358;0';
+        return;
+      }
+
+      ctn.innerHTML = ords.map(o => {
+        const itemsSubtotal = Array.isArray(o.items)
+          ? o.items.reduce((acc, cur) => acc + (Number(cur.price || 0) * Number(cur.quantity || 1)), 0)
+          : 0;
+        const subtotal = Number(o.subtotal_amount) || itemsSubtotal;
+        const markupPct = Number(o.order_markup_percent) || 0;
+        const markupAmt = Number(o.order_markup_amount) || Math.round(subtotal * (markupPct / 100));
+        const transportFee = Number(o.delivery_fee) || 0;
+        const discount = Number(o.discount_applied) || 0;
+        const orderGrandTotal = Number(o.total_amount) || Math.max(0, subtotal + markupAmt + transportFee - discount);
+
+        revenueTotal += orderGrandTotal;
+
+        const itemsListHtml = Array.isArray(o.items)
+          ? o.items.map(it => `<span class="inline-block bg-slate-100 text-slate-700 text-[11px] font-semibold px-2 py-0.5 rounded mr-1 mb-1">${escapeHtml(it.name)}${it.selected_variant ? ' (' + escapeHtml(it.selected_variant) + ')' : ''} &times; ${it.quantity}</span>`).join('')
+          : '';
+
+        return `
+        <article class="p-3 rounded-xl border border-slate-200/80 bg-white space-y-2">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+            <div>
+              <p class="font-bold text-sm text-slate-900">${escapeHtml(o.order_ref)} &mdash; ${escapeHtml(o.customer_name || 'Customer')}</p>
+              <p class="text-xs text-slate-500">${escapeHtml(o.email)} &bull; ${escapeHtml(o.whatsapp || '')} ${o.payment_ref ? '<span class="text-emerald-700 font-bold ml-1">(Paid)</span>' : ''}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Zone: <span class="font-semibold text-slate-700">${escapeHtml(o.destination || 'Standard')}</span> &mdash; ${escapeHtml(o.delivery_address || '')}</p>
+            </div>
+            <div class="flex gap-2 items-center flex-wrap">
+              <span class="bg-amber-100 border border-amber-200 text-amber-800 font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full">${escapeHtml(o.status)}</span>
+              ${o.status !== 'Dispatched'
+                ? `<button type="button" onclick="markDispatched('${o.id}')" class="bg-brandGreen text-white px-3 py-1 rounded-lg text-xs font-bold cursor-pointer hover:bg-brandGreenDark active:scale-95">Dispatch</button>`
+                : `<span class="text-xs text-emerald-700 font-bold">Dispatched</span>`}
+              <button type="button" onclick="toggleOrderFeeEditor('${o.id}')" class="text-xs font-bold text-slate-500 hover:text-brandGreen underline cursor-pointer">Adjust Fees</button>
+            </div>
+          </div>
+
+          <div>${itemsListHtml}</div>
+
+          <div class="flex flex-wrap gap-3 text-[11px] font-mono pt-2 border-t border-slate-100 text-slate-600">
+            <span>Items: <strong>&#8358;${subtotal.toLocaleString()}</strong></span>
+            <span>Markup (${markupPct}%): <strong>&#8358;${markupAmt.toLocaleString()}</strong></span>
+            <span>Transport: <strong>&#8358;${transportFee.toLocaleString()}</strong></span>
+            ${discount > 0 ? `<span class="text-brandGreen">Promo: <strong>-&#8358;${discount.toLocaleString()}</strong></span>` : ''}
+            <span class="text-slate-900 font-bold ml-auto">Total: &#8358;${orderGrandTotal.toLocaleString()}</span>
+          </div>
+
+          <div id="orderFeeEdit_${o.id}" class="hidden pt-2 border-t border-slate-100 bg-slate-50 p-2.5 rounded-lg">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-end">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Order Markup %</label>
+                <input type="number" step="0.1" id="ordMarkup_${o.id}" value="${markupPct}" class="w-full bg-white border border-slate-200 rounded px-2 py-1 font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Transport Fee (&#8358;)</label>
+                <input type="number" id="ordTransport_${o.id}" value="${transportFee}" class="w-full bg-white border border-slate-200 rounded px-2 py-1 font-mono text-xs" />
+              </div>
+              <button type="button" onclick="saveOrderFeeOverride('${o.id}', ${subtotal}, ${discount})" class="col-span-2 sm:col-span-1 bg-brandGreen text-white py-1.5 px-3 rounded font-bold text-xs cursor-pointer hover:bg-brandGreenDark">Update Order</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+      document.getElementById('kpi-sales').innerHTML = '&#8358;' + revenueTotal.toLocaleString();
+    }
+
+    function toggleOrderFeeEditor(orderId) {
+      const el = document.getElementById('orderFeeEdit_' + orderId);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    async function saveOrderFeeOverride(orderId, subtotal, discount) {
+      const newMarkupPct = parseFloat(document.getElementById('ordMarkup_' + orderId).value) || 0;
+      const newTransport = parseFloat(document.getElementById('ordTransport_' + orderId).value) || 0;
+      const newMarkupAmt = Math.round(subtotal * (newMarkupPct / 100));
+      const newTotal = Math.max(0, subtotal + newMarkupAmt + newTransport - discount);
+
+      const { error } = await db.from('orders').update({
+        subtotal_amount: subtotal,
+        order_markup_percent: newMarkupPct,
+        order_markup_amount: newMarkupAmt,
+        delivery_fee: newTransport,
+        total_amount: newTotal
+      }).eq('id', orderId);
+
+      if (error) {
+        showAlert('Update Failed', error.message, true);
+      } else {
+        showAlert('Order Updated', `New order total: ₦${newTotal.toLocaleString()}`);
+        fetchAdminData();
       }
     }
 
     async function markDispatched(orderId) {
       const { error } = await db.from('orders').update({ status: 'Dispatched' }).eq('id', orderId);
-      if(!error) {
-        showAlert('Pipeline Updated', 'Order marked as Dispatched! Delivery notification email fired to customer.');
+      if (!error) {
+        showAlert('Pipeline Updated', 'Order marked as Dispatched!');
         fetchAdminData();
       }
     }
 
+    // --- PRODUCT & VARIANT CREATION ---
     function calcNewProdPrice() {
       const cost = parseFloat(document.getElementById('newProdCost').value) || 0;
       const markup = parseFloat(document.getElementById('newProdMarkup').value) || 0;
       if (cost > 0) {
-        const calculated = Math.round((cost * (1 + (markup / 100))) / 10) * 10;
-        document.getElementById('newProdPrice').value = calculated;
+        document.getElementById('newProdPrice').value = calcRetail(cost, markup);
       }
     }
 
-    async function updateProductPricing(productId) {
-      const cost = parseFloat(document.getElementById(`cost_${productId}`).value);
-      const markup = parseFloat(document.getElementById(`markup_${productId}`).value);
-
-      if (isNaN(cost) || isNaN(markup)) {
-        showAlert("Invalid Input", "Please enter valid numeric figures for cost and markup.", true);
-        return;
-      }
-
-      const { data, error } = await db
-        .from('products')
-        .update({ cost_price: cost, markup_percent: markup })
-        .eq('id', productId)
-        .select();
-
-      if (error) {
-        showAlert("Update Failed", error.message, true);
-      } else {
-        showAlert("Price Updated", `New retail price: ₦${Number(data[0].price).toLocaleString()}`);
-        fetchAdminData();
-      }
+    function addNewVariantRow() {
+      const container = document.getElementById('newVariantsContainer');
+      const row = document.createElement('div');
+      row.className = 'new-variant-row bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2';
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <input type="text" required placeholder="Option / Combo Tier (e.g. Family Combo)" class="var-name flex-1 bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs font-semibold" />
+          <button type="button" onclick="this.closest('.new-variant-row').remove()" class="text-slate-400 hover:text-brandRed font-bold px-1.5 cursor-pointer" aria-label="Remove option">&times;</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <input type="number" placeholder="Cost (₦)" oninput="autoCalcVariantRow(this)" class="var-cost bg-white border border-slate-200 rounded px-2 py-1 font-mono text-xs" />
+          <input type="number" value="25" placeholder="Markup %" oninput="autoCalcVariantRow(this)" class="var-markup bg-white border border-slate-200 rounded px-2 py-1 font-mono text-xs" />
+          <input type="number" required placeholder="Price (₦)" class="var-price bg-white border border-slate-200 rounded px-2 py-1 font-mono text-xs font-bold text-brandGreen" />
+        </div>
+      `;
+      container.appendChild(row);
     }
 
-    function renderAdminInventory(catalog) {
-      const container = document.getElementById('adminInv');
-      if (catalog.length === 0) {
-        container.innerHTML = '<p class="text-sm text-slate-500 py-2">No items in store.</p>';
-        return;
+    function autoCalcVariantRow(inputEl) {
+      const row = inputEl.closest('.new-variant-row, .edit-variant-row');
+      if (!row) return;
+      const cost = parseFloat(row.querySelector('.var-cost').value) || 0;
+      const markup = parseFloat(row.querySelector('.var-markup').value) || 0;
+      if (cost > 0) {
+        row.querySelector('.var-price').value = calcRetail(cost, markup);
       }
-      container.innerHTML = catalog.map(i => `
-        <li class="flex flex-col py-3 gap-2">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <img src="${i.image}" class="w-10 h-10 rounded-md object-cover border border-slate-200" />
-              <div class="flex flex-col">
-                <span class="font-bold text-[11px] sm:text-xs block text-slate-900 truncate w-32 sm:w-40">${i.name}</span>
-                <span class="text-[9px] text-slate-400 font-medium truncate w-32 sm:w-40">${i.gauge}</span>
-              </div>
-            </div>
-            <span class="font-mono font-extrabold text-brandGreen text-sm">&#8358;${Number(i.price).toLocaleString()}</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
-            <div class="flex items-center gap-1">
-              <span class="text-[10px] text-slate-400 font-bold uppercase">Cost:</span>
-              <input type="number" id="cost_${i.id}" value="${i.cost_price || 0}" class="w-20 px-2 py-1 bg-slate-50 border border-slate-200 rounded font-mono text-xs" />
-            </div>
-            <div class="flex items-center gap-1">
-              <span class="text-[10px] text-slate-400 font-bold uppercase">%:</span>
-              <input type="number" id="markup_${i.id}" value="${i.markup_percent || 25}" class="w-14 px-2 py-1 bg-slate-50 border border-slate-200 rounded font-mono text-xs" />
-            </div>
-            <button type="button" onclick="updateProductPricing('${i.id}')" class="bg-brandGreen text-white px-2.5 py-1 rounded text-xs font-bold hover:bg-brandGreenDark transition cursor-pointer active:scale-95">Save</button>
-          </div>
-        </li>
-      `).join('');
     }
 
     function previewImages(event) {
       const files = event.target.files;
       const container = document.getElementById('imgPreviewContainer');
       container.innerHTML = '';
-      
+
       if (files.length > 0) {
         document.getElementById('imgUploadText').classList.add('hidden');
         container.classList.remove('hidden');
         Array.from(files).forEach(file => {
           const reader = new FileReader();
-          reader.onload = function(e) {
-            container.innerHTML += `<img src="${e.target.result}" class="h-24 w-24 object-cover rounded-lg flex-shrink-0 border border-slate-200" />`;
+          reader.onload = function(ev) {
+            container.innerHTML += `<img src="${ev.target.result}" alt="Upload preview" class="h-20 w-20 object-cover rounded-lg flex-shrink-0 border border-slate-200" />`;
           };
           reader.readAsDataURL(file);
         });
@@ -361,76 +594,211 @@
 
     async function handleProductUpload(e) {
       e.preventDefault();
-      
-      const fileInput = document.getElementById('imgUpload');
-      const files = fileInput.files;
+      const files = document.getElementById('imgUpload').files;
       if (files.length === 0) {
-        showAlert("Missing Image", "Please tap the box to upload product photos.", true);
+        showAlert('Missing Image', 'Please tap the photo box to select at least one product image.', true);
         return;
       }
 
       const btn = document.getElementById('uploadBtn');
-      const originalText = "Publish to Store";
       btn.disabled = true;
-      btn.innerHTML = `<div class="flex items-center justify-center gap-2">
-        <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
-        <span>Uploading...</span>
-      </div>`;
+      btn.innerText = 'Uploading...';
 
       try {
-        let uploadedUrls = [];
-        
-        for (let file of files) {
+        const uploadedUrls = [];
+        for (const file of files) {
           const fileExt = file.name.split('.').pop();
-          const fileName = Date.now() + "_" + Math.floor(Math.random()*1000) + "." + fileExt;
-          
-          const { data, error } = await db.storage.from('product-images').upload(fileName, file);
+          const fileName = Date.now() + '_' + Math.floor(Math.random() * 1000) + '.' + fileExt;
+          const { error } = await db.storage.from('product-images').upload(fileName, file);
           if (error) throw new Error(error.message);
-
           const { data: publicUrlData } = db.storage.from('product-images').getPublicUrl(fileName);
           uploadedUrls.push(publicUrlData.publicUrl);
         }
 
+        const variantRows = Array.from(document.querySelectorAll('#newVariantsContainer .new-variant-row'));
+        const variants = variantRows.map((row, idx) => {
+          const vCost = parseFloat(row.querySelector('.var-cost').value) || 0;
+          const vMarkup = parseFloat(row.querySelector('.var-markup').value) || 0;
+          const vPrice = parseFloat(row.querySelector('.var-price').value) || calcRetail(vCost, vMarkup);
+          return {
+            id: 'var-' + Date.now() + '-' + idx,
+            name: row.querySelector('.var-name').value.trim(),
+            cost_price: vCost,
+            markup_percent: vMarkup,
+            price: vPrice
+          };
+        }).filter(v => v.name);
+
         const costVal = parseFloat(document.getElementById('newProdCost').value) || 0;
         const markupVal = parseFloat(document.getElementById('newProdMarkup').value) || 25;
         let priceVal = parseFloat(document.getElementById('newProdPrice').value);
-
         if (costVal > 0 && isNaN(priceVal)) {
-          priceVal = Math.round((costVal * (1 + (markupVal / 100))) / 10) * 10;
+          priceVal = calcRetail(costVal, markupVal);
+        }
+        if (variants.length > 0) {
+          const minVariantPrice = Math.min(...variants.map(v => Number(v.price) || Infinity));
+          if (isFinite(minVariantPrice)) priceVal = minVariantPrice;
         }
 
         const newProduct = {
-          id: "prod-" + Date.now(),
-          name: document.getElementById('newProdName').value,
-          description: document.getElementById('newProdDesc').value,
+          id: 'prod-' + Date.now(),
+          name: document.getElementById('newProdName').value.trim(),
+          description: document.getElementById('newProdDesc').value.trim(),
           category: document.getElementById('newProdCategory').value,
-          gauge: document.getElementById('newProdGauge').value,
+          gauge: document.getElementById('newProdGauge').value.trim(),
           cost_price: costVal,
           markup_percent: markupVal,
           price: priceVal,
+          variants: variants,
           image: uploadedUrls[0],
           extra_images: uploadedUrls.slice(1)
         };
-        
+
         const { error: dbError } = await db.from('products').insert([newProduct]);
-        if(dbError) throw new Error(dbError.message);
+        if (dbError) throw new Error(dbError.message);
 
         e.target.reset();
+        document.getElementById('newVariantsContainer').innerHTML = '';
         document.getElementById('imgPreviewContainer').classList.add('hidden');
         document.getElementById('imgPreviewContainer').innerHTML = '';
         document.getElementById('imgUploadText').classList.remove('hidden');
-        
-        fetchAdminData();
-        showAlert("Success", "New product published directly to the live storefront!");
 
+        fetchAdminData();
+        showAlert('Published!', 'Product and variants are now live on the storefront.');
       } catch (err) {
-        showAlert("Upload Failed", err.message, true);
+        showAlert('Upload Failed', err.message, true);
       } finally {
-        btn.innerHTML = originalText;
+        btn.innerText = 'Publish to Store';
         btn.disabled = false;
+      }
+    }
+
+    // --- INVENTORY & EXISTING VARIANT MANAGEMENT ---
+    function renderAdminInventory(catalog) {
+      const container = document.getElementById('adminInv');
+      if (catalog.length === 0) {
+        container.innerHTML = '<li class="text-sm text-slate-500 py-2">No items in store.</li>';
+        return;
+      }
+
+      container.innerHTML = catalog.map(i => {
+        const variants = Array.isArray(i.variants) ? i.variants : [];
+        const variantsHtml = variants.map((v, idx) => `
+          <div class="edit-variant-row bg-white p-2 rounded-lg border border-slate-200 space-y-1.5" data-var-id="${escapeHtml(v.id || ('var-' + idx))}">
+            <div class="flex items-center justify-between gap-1">
+              <input type="text" value="${escapeHtml(v.name)}" placeholder="Option Name" class="var-name flex-1 bg-slate-50 border border-slate-200 rounded px-2 py-1 text-xs font-semibold" />
+              <button type="button" onclick="this.closest('.edit-variant-row').remove()" class="text-slate-400 hover:text-brandRed font-bold px-1.5 cursor-pointer">&times;</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <input type="number" value="${v.cost_price || 0}" placeholder="Cost" oninput="autoCalcVariantRow(this)" class="var-cost bg-slate-50 border border-slate-200 rounded px-1.5 py-1 font-mono text-xs" />
+              <input type="number" value="${v.markup_percent ?? 25}" placeholder="%" oninput="autoCalcVariantRow(this)" class="var-markup bg-slate-50 border border-slate-200 rounded px-1.5 py-1 font-mono text-xs" />
+              <input type="number" value="${v.price || 0}" placeholder="Price" class="var-price bg-slate-50 border border-slate-200 rounded px-1.5 py-1 font-mono text-xs font-bold text-brandGreen" />
+            </div>
+          </div>
+        `).join('');
+
+        return `
+        <li class="flex flex-col py-3 gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img src="${escapeHtml(i.image)}" alt="${escapeHtml(i.name)}" class="w-10 h-10 rounded-md object-cover border border-slate-200" />
+              <div class="flex flex-col">
+                <span class="font-bold text-xs text-slate-900 truncate w-36">${escapeHtml(i.name)}</span>
+                <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(i.gauge)} ${variants.length > 0 ? `&bull; ${variants.length} options` : ''}</span>
+              </div>
+            </div>
+            <span class="font-mono font-extrabold text-brandGreen text-sm">${variants.length > 0 ? 'From ' : ''}&#8358;${Number(i.price).toLocaleString()}</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100 text-xs">
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] text-slate-400 font-bold">Cost:</span>
+              <input type="number" id="cost_${i.id}" value="${i.cost_price || 0}" class="w-16 px-1.5 py-1 bg-slate-50 border border-slate-200 rounded font-mono text-xs" />
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] text-slate-400 font-bold">%:</span>
+              <input type="number" id="markup_${i.id}" value="${i.markup_percent ?? 25}" class="w-12 px-1.5 py-1 bg-slate-50 border border-slate-200 rounded font-mono text-xs" />
+            </div>
+            <button type="button" onclick="toggleEditVariants('${i.id}')" class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-[11px] font-bold hover:bg-slate-200 cursor-pointer">Options (${variants.length})</button>
+            <button type="button" onclick="updateProductPricing('${i.id}')" class="bg-brandGreen text-white px-2.5 py-1 rounded text-xs font-bold hover:bg-brandGreenDark cursor-pointer">Save</button>
+          </div>
+
+          <div id="variantsPanel_${i.id}" class="hidden bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2 mt-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase text-slate-500">Combo / Size Options</span>
+              <button type="button" onclick="appendEditVariantRow('${i.id}')" class="text-[11px] font-bold text-brandGreen hover:underline cursor-pointer">+ Add Option</button>
+            </div>
+            <div id="variantsList_${i.id}" class="space-y-2">${variantsHtml}</div>
+          </div>
+        </li>`;
+      }).join('');
+    }
+
+    function toggleEditVariants(productId) {
+      const panel = document.getElementById('variantsPanel_' + productId);
+      if (panel) panel.classList.toggle('hidden');
+    }
+
+    function appendEditVariantRow(productId) {
+      const list = document.getElementById('variantsList_' + productId);
+      const row = document.createElement('div');
+      row.className = 'edit-variant-row bg-white p-2 rounded-lg border border-slate-200 space-y-1.5';
+      row.dataset.varId = 'var-' + Date.now() + '-' + Math.floor(Math.random() * 100);
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-1">
+          <input type="text" placeholder="Option Name (e.g. Half Paint)" class="var-name flex-1 bg-slate-50 border border-slate-200 rounded px-2 py-1 text-xs font-semibold" />
+          <button type="button" onclick="this.closest('.edit-variant-row').remove()" class="text-slate-400 hover:text-brandRed font-bold px-1.5 cursor-pointer">&times;</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1">
+          <input type="number" placeholder="Cost" oninput="autoCalcVariantRow(this)" class="var-cost bg-slate-50 border border-slate-200 rounded px-1.5 py-1 font-mono text-xs" />
+          <input type="number" value="25" placeholder="%" oninput="autoCalcVariantRow(this)" class="var-markup bg-slate-50 border border-slate-200 rounded px-1.5 py-1 font-mono text-xs" />
+          <input type="number" placeholder="Price" class="var-price bg-slate-50 border border-slate-200 rounded px-1.5 py-1 font-mono text-xs font-bold text-brandGreen" />
+        </div>
+      `;
+      list.appendChild(row);
+    }
+
+    async function updateProductPricing(productId) {
+      const existing = adminProductsCache.find(p => String(p.id) === String(productId));
+      const cost = parseFloat(document.getElementById('cost_' + productId).value) || 0;
+      const markup = parseFloat(document.getElementById('markup_' + productId).value) || 0;
+
+      const variantRows = Array.from(document.querySelectorAll(`#variantsList_${productId} .edit-variant-row`));
+      const updatedVariants = variantRows.map((row, idx) => {
+        const vCost = parseFloat(row.querySelector('.var-cost').value) || 0;
+        const vMarkup = parseFloat(row.querySelector('.var-markup').value) || 0;
+        const rawPrice = parseFloat(row.querySelector('.var-price').value);
+        const vPrice = !isNaN(rawPrice) && rawPrice > 0 ? rawPrice : calcRetail(vCost, vMarkup);
+        return {
+          id: row.dataset.varId || ('var-' + Date.now() + '-' + idx),
+          name: row.querySelector('.var-name').value.trim(),
+          cost_price: vCost,
+          markup_percent: vMarkup,
+          price: vPrice
+        };
+      }).filter(v => v.name);
+
+      let newBasePrice = cost > 0 ? calcRetail(cost, markup) : Number(existing?.price || 0);
+      if (updatedVariants.length > 0) {
+        const minVar = Math.min(...updatedVariants.map(v => Number(v.price) || Infinity));
+        if (isFinite(minVar)) newBasePrice = minVar;
+      }
+
+      const { error } = await db
+        .from('products')
+        .update({
+          cost_price: cost,
+          markup_percent: markup,
+          price: newBasePrice,
+          variants: updatedVariants
+        })
+        .eq('id', productId);
+
+      if (error) {
+        showAlert('Update Failed', error.message, true);
+      } else {
+        showAlert('Saved', `Updated pricing & options (Base price: ₦${newBasePrice.toLocaleString()})`);
+        fetchAdminData();
       }
     }
 
@@ -441,36 +809,25 @@
       const btn = document.getElementById('sendNlBtn');
       const originalText = btn.innerHTML;
 
-      if(!subject || !message) {
-        showAlert("Missing Fields", "Please enter both a subject and message.", true);
+      if (!subject || !message) {
+        showAlert('Missing Fields', 'Please enter both a subject and message.', true);
         return;
       }
 
       btn.disabled = true;
-      btn.innerHTML = `
-        <span class="flex items-center justify-center gap-2">
-          <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          <span>Broadcasting to Leads...</span>
-        </span>
-      `;
+      btn.innerText = 'Broadcasting to Leads...';
 
       try {
         const { data: rpcData, error: rpcError } = await db.rpc('send_newsletter_broadcast', {
           broadcast_subject: subject,
           broadcast_body: message
         });
+        if (rpcError) throw new Error(rpcError.message);
 
-        if (rpcError) {
-          throw new Error(rpcError.message);
-        }
-
-        showAlert("Broadcast Sent! 🚀", `Dispatched newsletter to ${rpcData?.count || 'registered'} customer(s).`);
+        showAlert('Broadcast Sent!', `Dispatched newsletter to ${rpcData?.count || 'registered'} customer(s).`);
         document.getElementById('newsletterForm').reset();
       } catch (err) {
-        showAlert("Broadcast Failed", err.message, true);
+        showAlert('Broadcast Failed', err.message, true);
       } finally {
         btn.innerHTML = originalText;
         btn.disabled = false;
