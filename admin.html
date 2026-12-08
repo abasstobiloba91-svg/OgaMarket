@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>OgaMarket | Admin Operations</title>
+  <title>OgaMarket | Staff Operations</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,7 +65,7 @@
 <body class="bg-surfaceBg text-slate-800 p-4 sm:p-8 font-sans min-h-screen flex flex-col items-center justify-center">
   <div class="bg-blob-1" aria-hidden="true"></div>
 
-  <!-- STAFF LOGIN VIEW -->
+  <!-- SECURE SUPABASE AUTH LOGIN VIEW -->
   <section id="adminLoginView" aria-labelledby="loginHeading" class="w-full max-w-sm glass-panel p-8 rounded-3xl text-center relative z-10 shadow-lg">
     <div class="flex justify-center mb-4">
       <svg class="w-12 h-12 pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -75,32 +75,53 @@
         <path d="M28 26L36 12L50 20L64 12L72 26H28Z" fill="#085A36"></path>
       </svg>
     </div>
-    <h1 id="loginHeading" class="text-xl font-extrabold text-brandGreen mb-6">Staff Access Only</h1>
-    <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-      <div class="relative text-left">
-        <label for="adminPassword" class="sr-only">Security Key</label>
+    <h1 id="loginHeading" class="text-xl font-extrabold text-brandGreen mb-1">Staff Portal</h1>
+    <p class="text-xs text-slate-500 mb-6">Sign in with your authorized OgaMarket staff account</p>
+
+    <form onsubmit="handleAdminLogin(event)" class="space-y-3.5 text-left">
+      <div>
+        <label for="adminEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Staff Email</label>
         <input
-          type="password"
-          id="adminPassword"
+          type="email"
+          id="adminEmail"
           required
-          autocapitalize="none"
-          autocorrect="off"
-          spellcheck="false"
-          placeholder="Security Key"
-          class="w-full bg-white border border-slate-200 rounded-xl pl-4 pr-14 py-3 text-center outline-none focus:border-brandGreen"
+          autocomplete="email"
+          placeholder="admin@ogamarket.com.ng"
+          class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:border-brandGreen"
         />
-        <button
-          type="button"
-          onclick="togglePasswordVisibility()"
-          id="togglePwdBtn"
-          aria-label="Show or hide security key"
-          class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-brandGreen px-2 py-1 cursor-pointer"
-        >
-          Show
-        </button>
       </div>
-      <button type="submit" class="w-full bg-brandGreen text-white py-3.5 rounded-xl font-bold cursor-pointer hover:bg-brandGreenDark transition active:scale-95">
-        Authenticate
+
+      <div>
+        <label for="adminPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Password</label>
+        <div class="relative">
+          <input
+            type="password"
+            id="adminPassword"
+            required
+            autocomplete="current-password"
+            placeholder="Enter password"
+            class="w-full bg-white border border-slate-200 rounded-xl pl-4 pr-12 py-3 outline-none focus:border-brandGreen"
+          />
+          <button
+            type="button"
+            onclick="togglePasswordVisibility()"
+            id="togglePwdBtn"
+            aria-label="Toggle password visibility"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brandGreen p-1.5 cursor-pointer"
+          >
+            <svg id="eyeOpenIcon" class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+            <svg id="eyeClosedIcon" class="w-5 h-5 pointer-events-none hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button id="loginSubmitBtn" type="submit" class="w-full bg-brandGreen text-white py-3.5 rounded-xl font-bold cursor-pointer hover:bg-brandGreenDark transition active:scale-95 mt-2">
+        Sign In
       </button>
     </form>
   </section>
@@ -117,18 +138,20 @@
         </svg>
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-brandGreen leading-tight">Operations Dashboard</h2>
-          <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-0.5">OgaMarket Core Systems</p>
+          <p id="signedInStaffEmail" class="text-[11px] text-slate-500 font-semibold mt-0.5">OgaMarket Core Systems</p>
         </div>
       </div>
       <div class="flex gap-2">
-        <button type="button" onclick="fetchAdminData()" class="text-xs bg-white border border-slate-200 hover:bg-slate-50 px-3.5 py-2 rounded-xl font-bold transition cursor-pointer">
-          Refresh
+        <button type="button" onclick="fetchAdminData()" class="text-xs bg-white border border-slate-200 hover:bg-slate-50 px-3.5 py-2 rounded-xl font-bold transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          <span>Refresh</span>
         </button>
         <a href="store" class="text-xs bg-white border border-slate-200 hover:bg-slate-50 px-4 py-2 rounded-xl font-bold transition cursor-pointer flex items-center justify-center">
           Live Store
         </a>
-        <button type="button" onclick="logoutAdmin(true)" class="text-xs bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-xl font-bold transition cursor-pointer">
-          Lock
+        <button type="button" onclick="logoutAdmin(true)" class="text-xs bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-xl font-bold transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span>Lock</span>
         </button>
       </div>
     </header>
@@ -140,46 +163,80 @@
         <span class="text-2xl font-extrabold text-brandGreen mt-1" id="kpi-products">0</span>
       </article>
       <article class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
-        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Active Orders</span>
-        <span class="text-2xl font-extrabold text-brandGold mt-1" id="kpi-orders">0</span>
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Pending Verification</span>
+        <span class="text-2xl font-extrabold text-brandGold mt-1" id="kpi-unverified">0</span>
       </article>
       <article class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
         <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Customer Leads</span>
         <span class="text-2xl font-extrabold text-brandGreenDark mt-1" id="kpi-leads">0</span>
       </article>
       <article class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm flex flex-col justify-center">
-        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Total Revenue</span>
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Approved Sales</span>
         <span class="text-xl font-extrabold text-slate-900 mt-1 font-mono" id="kpi-sales">&#8358;0</span>
       </article>
     </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div class="lg:col-span-2 space-y-8">
-        <!-- ACTIVE ORDER PIPELINE -->
+        <!-- ORDER FULFILLMENT & PAYMENT APPROVAL PIPELINE -->
         <section aria-labelledby="pipelineHeading">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <h3 id="pipelineHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 flex items-center gap-2">
               <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2H-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-              Order Fulfillment Pipeline
+              <span>Order &amp; Payment Pipeline</span>
             </h3>
-            <div class="flex gap-1.5">
+            <div class="flex gap-1.5 flex-wrap">
               <button type="button" onclick="filterOrders('ALL')" id="ordTab-ALL" class="order-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-brandGreen text-white cursor-pointer">All</button>
+              <button type="button" onclick="filterOrders('VERIFY')" id="ordTab-VERIFY" class="order-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 cursor-pointer">Verify Payment</button>
               <button type="button" onclick="filterOrders('OPEN')" id="ordTab-OPEN" class="order-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 cursor-pointer">In Progress</button>
               <button type="button" onclick="filterOrders('DISPATCHED')" id="ordTab-DISPATCHED" class="order-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 cursor-pointer">Dispatched</button>
             </div>
           </div>
-          <div id="ordersContainer" class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm space-y-4 max-h-[38rem] overflow-y-auto">
+          <div id="ordersContainer" class="bg-white/85 rounded-2xl p-4 border border-white shadow-sm space-y-4 max-h-[42rem] overflow-y-auto">
             <p class="text-xs text-slate-400">Loading orders...</p>
           </div>
         </section>
 
-        <!-- BACKEND CHECKOUT RULES: TRANSPORT FEES & ORDER MARKUP % -->
+        <!-- BACKEND CHECKOUT RULES: BANK ACCOUNT, TRANSPORT FEES & ORDER MARKUP -->
         <section aria-labelledby="checkoutRulesHeading">
           <h3 id="checkoutRulesHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2">
-            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-            Backend Checkout Rules (Transport &amp; Order Markup)
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+            <span>Payment Account, Transport &amp; Markup Rules</span>
           </h3>
           <form id="settingsForm" onsubmit="saveStoreSettings(event)" class="bg-white/95 rounded-2xl p-5 border border-white shadow-md space-y-5">
+            <!-- MANUAL BANK TRANSFER DETAILS -->
+            <div class="pb-4 border-b border-slate-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Manual Transfer Bank Details</span>
+                <div class="flex items-center gap-4 text-xs font-bold text-slate-700">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="enableManualTransfer" checked class="accent-brandGreen w-4 h-4" />
+                    <span>Bank Transfer</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="enablePaystack" checked class="accent-brandGreen w-4 h-4" />
+                    <span>Paystack</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label for="settingBankName" class="block text-[11px] font-bold text-slate-500 mb-1">Bank Name</label>
+                  <input type="text" id="settingBankName" required placeholder="e.g. Moniepoint MFB" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 font-semibold" />
+                </div>
+                <div>
+                  <label for="settingAccountNumber" class="block text-[11px] font-bold text-slate-500 mb-1">Account Number</label>
+                  <input type="text" id="settingAccountNumber" required placeholder="0123456789" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono font-bold text-slate-900" />
+                </div>
+                <div>
+                  <label for="settingAccountName" class="block text-[11px] font-bold text-slate-500 mb-1">Account Holder Name</label>
+                  <input type="text" id="settingAccountName" required placeholder="OgaMarket Logistics" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 font-semibold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- ORDER MARKUP % -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4 border-b border-slate-100">
               <div>
                 <label for="globalOrderMarkup" class="block text-xs font-bold text-slate-600 mb-1">Order Markup % (Every Order)</label>
@@ -189,10 +246,11 @@
               <div>
                 <label for="globalMarkupLabel" class="block text-xs font-bold text-slate-600 mb-1">Checkout Line Label</label>
                 <input type="text" id="globalMarkupLabel" placeholder="Market Sourcing & Packaging" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900" />
-                <p class="text-[11px] text-slate-400 mt-1">How this percentage fee appears to customers.</p>
+                <p class="text-[11px] text-slate-400 mt-1">How this percentage line appears at checkout.</p>
               </div>
             </div>
 
+            <!-- TRANSPORT ZONES -->
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Transportation Zones &amp; Fees (&#8358;)</span>
@@ -202,23 +260,23 @@
             </div>
 
             <button id="saveSettingsBtn" type="submit" class="w-full bg-brandGreen text-white py-3 rounded-xl font-bold shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95">
-              Save Transport &amp; Markup Rules
+              Save Bank, Transport &amp; Markup Rules
             </button>
           </form>
         </section>
 
-        <!-- CUSTOMER NEWSLETTER BROADCAST SECTION -->
+        <!-- CUSTOMER NEWSLETTER BROADCAST -->
         <section aria-labelledby="newsletterHeading">
           <h3 id="newsletterHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2">
             <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-            Customer Newsletter Broadcast
+            <span>Customer Newsletter Broadcast</span>
           </h3>
           <div class="bg-white/95 rounded-2xl p-5 border border-white shadow-md">
             <p class="text-xs text-slate-500 mb-4">Send instant market updates, combo deals, or announcements to all registered customer emails.</p>
             <form id="newsletterForm" onsubmit="handleSendNewsletter(event)" class="space-y-3">
               <div>
                 <label for="nlSubject" class="sr-only">Email Subject</label>
-                <input type="text" id="nlSubject" required placeholder="Subject (e.g. Fresh Weekend Soup Combos Just Landed!)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-brandGreen" />
+                <input type="text" id="nlSubject" required placeholder="Subject (e.g. Fresh Weekend Soup Combos Just Landed)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-brandGreen" />
               </div>
               <div>
                 <label for="nlMessage" class="sr-only">Email Message</label>
@@ -233,11 +291,11 @@
       </div>
 
       <div class="space-y-8">
-        <!-- ADD NEW PRODUCT / COMBO / VARIANTS -->
+        <!-- ADD NEW PRODUCT / COMBO -->
         <section aria-labelledby="addProductHeading" class="bg-white/95 rounded-2xl p-5 border border-white shadow-md">
           <h3 id="addProductHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-4 flex items-center gap-2">
             <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
-            Add Product or Combo
+            <span>Add Product or Combo</span>
           </h3>
           <form id="addProductForm" onsubmit="handleProductUpload(event)" class="space-y-3">
             <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center cursor-pointer hover:bg-slate-50 transition" onclick="document.getElementById('imgUpload').click()">
@@ -306,7 +364,7 @@
           </form>
         </section>
 
-        <!-- LIVE INVENTORY LIST (EDIT & DELETE ENABLED) -->
+        <!-- LIVE INVENTORY LIST -->
         <section aria-labelledby="livePricingHeading">
           <h3 id="livePricingHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3">
             Catalog Inventory (Edit &amp; Delete)
@@ -316,6 +374,32 @@
       </div>
     </div>
   </main>
+
+  <!-- PAYMENT PROOF VIEWER LIGHTBOX MODAL -->
+  <div id="proofViewerModal" role="dialog" aria-modal="true" aria-labelledby="proofModalTitle" class="fixed inset-0 z-[105] hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 my-8 shadow-2xl relative animate-modal-pop">
+      <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brandGreen to-brandGold rounded-t-3xl"></div>
+      <div class="flex items-center justify-between mb-3 pt-1">
+        <div>
+          <h3 id="proofModalTitle" class="text-lg font-extrabold text-slate-900">Payment Transfer Proof</h3>
+          <p id="proofModalSub" class="text-xs font-mono font-bold text-brandGreen"></p>
+        </div>
+        <button type="button" onclick="closeProofViewer()" aria-label="Close proof viewer" class="text-slate-400 hover:text-slate-900 font-bold text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div id="proofMediaContainer" class="bg-slate-100 rounded-2xl p-2 border border-slate-200 mb-4 flex items-center justify-center min-h-[14rem] max-h-[26rem] overflow-auto"></div>
+
+      <div class="flex items-center justify-between text-xs mb-4 px-1">
+        <a id="proofExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="font-bold text-brandGreen hover:underline inline-flex items-center gap-1">
+          <span>Open Original File</span>
+          <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+        </a>
+        <span id="proofStatusBadge" class="font-extrabold uppercase px-2.5 py-1 rounded-full"></span>
+      </div>
+
+      <div id="proofActionFooter" class="flex gap-2.5"></div>
+    </div>
+  </div>
 
   <!-- FULL EDIT PRODUCT MODAL -->
   <div id="editProductModal" role="dialog" aria-modal="true" aria-labelledby="editProductTitle" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm overflow-y-auto">
@@ -333,7 +417,8 @@
           <span class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Current Photos</span>
           <div id="editExistingPhotos" class="flex gap-2 overflow-x-auto pb-1"></div>
           <label for="editImgUpload" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-brandGreen bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg cursor-pointer transition">
-            <span>+ Upload Replacement / Extra Photos</span>
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            <span>Upload Replacement / Extra Photos</span>
           </label>
           <input type="file" id="editImgUpload" accept="image/*" multiple class="hidden" onchange="previewEditUpload(event)" />
           <p id="editNewFilesCount" class="text-[11px] text-emerald-700 font-semibold mt-1 hidden"></p>
@@ -417,13 +502,15 @@
         <div>
           <label for="editOrdStatus" class="block text-xs font-bold uppercase text-slate-500 mb-1">Order Fulfillment Stage</label>
           <select id="editOrdStatus" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-bold text-slate-800">
+            <option value="Awaiting Payment Approval">Awaiting Payment Approval</option>
             <option value="Sourcing in Market">Sourcing in Market</option>
             <option value="Quality Checked & Packed">Quality Checked &amp; Packed</option>
             <option value="Dispatched">Dispatched (Final &amp; Locked)</option>
           </select>
-          <p id="editOrdLockNotice" class="hidden text-[11px] text-emerald-700 font-bold mt-1">
-            🔒 This order has been Dispatched and its status is permanently locked. You can still update rider notes or delivery info below.
-          </p>
+          <div id="editOrdLockNotice" class="hidden items-center gap-1.5 text-[11px] text-emerald-700 font-bold mt-1.5">
+            <svg class="w-3.5 h-3.5 flex-shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            <span>This order has been Dispatched and its stage is permanently locked. Rider notes and address remain editable.</span>
+          </div>
         </div>
 
         <div>
@@ -485,11 +572,11 @@
   </div>
 
   <!-- BRANDED "ARE YOU SURE?" CONFIRMATION MODAL -->
-  <div id="brandedConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-md">
+  <div id="brandedConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" class="fixed inset-0 z-[115] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-md">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl relative overflow-hidden animate-modal-pop border border-white">
       <div id="confirmAccentBar" class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brandGreen via-emerald-600 to-brandGold"></div>
 
-      <div id="confirmIconWrap" class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mt-2 mb-4">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mt-2 mb-4">
         <svg class="w-8 h-8 pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="50" cy="56" r="32" stroke="#085A36" stroke-width="12"></circle>
           <circle cx="50" cy="56" r="32" stroke="#F2A900" stroke-width="12" stroke-dasharray="10 6"></circle>
@@ -502,14 +589,12 @@
       <h4 id="confirmTitle" class="text-xl font-extrabold text-slate-900 mb-2">Are you sure?</h4>
       <p id="confirmMessage" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
 
-      <!-- VISUAL ORDER STATUS TRANSITION PILL -->
       <div id="confirmStatusTransition" class="hidden items-center justify-center gap-2 bg-slate-50 border border-slate-200/80 rounded-2xl p-3 mb-4 text-xs font-bold">
         <span id="confirmFromBadge" class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700"></span>
-        <span class="text-brandGold font-black">&rarr;</span>
+        <svg class="w-4 h-4 text-brandGold flex-shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
         <span id="confirmToBadge" class="px-2.5 py-1 rounded-full bg-brandGreen text-white"></span>
       </div>
 
-      <!-- OPTIONAL WAYBILL / RIDER NOTE FOR ORDER EMAIL -->
       <div id="confirmWaybillWrap" class="hidden text-left mb-4">
         <label for="confirmWaybillInput" class="block text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">
           Rider Phone / Waybill Note (Included in Buyer Email)
@@ -522,11 +607,11 @@
         />
       </div>
 
-      <!-- PERMANENT LOCK & SILENT MAIL CALLOUT -->
       <div id="confirmSilentMailNote" class="hidden bg-emerald-50/80 border border-emerald-200/80 rounded-xl px-3.5 py-2.5 mb-5 text-left">
-        <p id="confirmLockWarning" class="hidden text-xs font-extrabold text-brandGreenDark mb-1">
-          🔒 Final Action: Once Dispatched, this order stays Dispatched permanently.
-        </p>
+        <div id="confirmLockWarning" class="hidden items-center gap-1.5 text-xs font-extrabold text-brandGreenDark mb-1">
+          <svg class="w-3.5 h-3.5 flex-shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span>Final Action: Once Dispatched, this order stays Dispatched permanently.</span>
+        </div>
         <p id="confirmMailTarget" class="text-[11px] text-emerald-800 font-medium"></p>
       </div>
 
@@ -552,7 +637,7 @@
   </div>
 
   <!-- NOTICE / ERROR ALERT MODAL -->
-  <div id="customAlert" role="dialog" aria-modal="true" aria-labelledby="alertTitle" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div id="customAlert" role="dialog" aria-modal="true" aria-labelledby="alertTitle" class="fixed inset-0 z-[125] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative overflow-hidden">
       <div id="alertTopBar" class="absolute top-0 left-0 w-full h-1.5 bg-brandGreen"></div>
       <h4 id="alertTitle" class="text-xl font-extrabold mb-2 mt-2 text-slate-900">Notice</h4>
@@ -570,7 +655,7 @@
     aria-live="polite"
     class="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-sm z-[130] bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-700/80 flex items-center gap-3 transition-all duration-300 translate-y-12 opacity-0 pointer-events-none"
   >
-    <span class="w-2.5 h-2.5 rounded-full bg-brandGold flex-shrink-0"></span>
+    <svg class="w-4 h-4 text-brandGold flex-shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
     <p id="silentToastText" class="text-xs font-bold leading-snug"></p>
   </div>
 
@@ -584,14 +669,11 @@
     let adminOrdersCache = [];
     let currentOrderFilter = 'ALL';
 
-    // Double-click & race-condition locks
     const processingOrderIds = new Set();
     const processingProductIds = new Set();
     let confirmActionCallback = null;
     let isConfirmExecuting = false;
     let toastTimer = null;
-
-    // Temporary state for product image editing
     let editRetainedImages = [];
 
     function escapeHtml(str) {
@@ -636,7 +718,7 @@
       modal.classList.remove('flex');
     }
 
-    // --- BRANDED CONFIRMATION MODAL ENGINE ---
+    // --- BRANDED CONFIRMATION MODAL ---
     function openBrandedConfirm(options) {
       isConfirmExecuting = false;
       confirmActionCallback = options.onConfirm;
@@ -659,7 +741,6 @@
       }
       acceptBtn.innerHTML = `<span>${escapeHtml(options.confirmLabel || 'Yes, Confirm')}</span>`;
 
-      // Status transition pill
       const transWrap = document.getElementById('confirmStatusTransition');
       if (options.fromStatus && options.toStatus) {
         document.getElementById('confirmFromBadge').innerText = options.fromStatus;
@@ -671,7 +752,6 @@
         transWrap.classList.remove('flex');
       }
 
-      // Waybill input
       const waybillWrap = document.getElementById('confirmWaybillWrap');
       const waybillInput = document.getElementById('confirmWaybillInput');
       if (options.showWaybillInput) {
@@ -682,7 +762,6 @@
         waybillWrap.classList.add('hidden');
       }
 
-      // Silent mail & permanent lock callout
       const mailNoteWrap = document.getElementById('confirmSilentMailNote');
       const lockWarn = document.getElementById('confirmLockWarning');
       const mailTarget = document.getElementById('confirmMailTarget');
@@ -691,12 +770,14 @@
         mailNoteWrap.classList.remove('hidden');
         if (options.toStatus === 'Dispatched') {
           lockWarn.classList.remove('hidden');
+          lockWarn.classList.add('flex');
         } else {
           lockWarn.classList.add('hidden');
+          lockWarn.classList.remove('flex');
         }
         mailTarget.innerText = options.alreadyEmailed
-          ? `Note: ${options.buyerEmail} was already notified for this stage — no duplicate email will be sent.`
-          : `Silent update email will be sent once in the background to ${options.buyerEmail}.`;
+          ? `Note: ${options.buyerEmail} was already notified for this update — duplicate email will not be sent.`
+          : `Silent branded notification email will be sent once in the background to ${options.buyerEmail}.`;
       } else {
         mailNoteWrap.classList.add('hidden');
       }
@@ -723,7 +804,7 @@
       acceptBtn.disabled = true;
       cancelBtn.disabled = true;
       acceptBtn.innerHTML = `
-        <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
@@ -743,55 +824,84 @@
       }
     }
 
-    // --- AUTHENTICATION ---
+    // --- SUPABASE AUTHENTICATION (ZERO HARDCODED CREDENTIALS) ---
     function togglePasswordVisibility() {
       const input = document.getElementById('adminPassword');
-      const btn = document.getElementById('togglePwdBtn');
+      const eyeOpen = document.getElementById('eyeOpenIcon');
+      const eyeClosed = document.getElementById('eyeClosedIcon');
       if (input.type === 'password') {
         input.type = 'text';
-        btn.innerText = 'Hide';
+        eyeOpen.classList.add('hidden');
+        eyeClosed.classList.remove('hidden');
       } else {
         input.type = 'password';
-        btn.innerText = 'Show';
+        eyeClosed.classList.add('hidden');
+        eyeOpen.classList.remove('hidden');
       }
     }
 
-    function checkAdminSession() {
-      const authTimestamp = localStorage.getItem('oga_admin_auth_time');
-      if (authTimestamp && (Date.now() - Number(authTimestamp) < ADMIN_SESSION_DURATION)) {
-        showDashboardView();
+    async function checkAdminSession() {
+      const { data: { session } } = await db.auth.getSession();
+      const authTimestamp = Number(localStorage.getItem('oga_admin_auth_time') || 0);
+
+      if (session && authTimestamp && (Date.now() - authTimestamp < ADMIN_SESSION_DURATION)) {
+        showDashboardView(session.user.email);
         return;
       }
-      logoutAdmin(false);
-    }
 
-    function showDashboardView() {
-      document.getElementById('adminLoginView').classList.add('hidden');
-      document.getElementById('adminDashboardView').classList.remove('hidden');
-      document.body.classList.remove('items-center', 'justify-center');
-      fetchAdminData();
-    }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      // Strip invisible copy-paste formatting characters and normalize case
-      const raw = document.getElementById('adminPassword').value;
-      const pwd = raw.replace(/[\u200B-\u200D\uFEFF\u2060]/g, '').trim().toLowerCase();
-      if (pwd === 'oga2026') {
-        localStorage.setItem('oga_admin_auth_time', Date.now().toString());
-        showDashboardView();
-      } else {
-        showAlert('Access Denied', 'Incorrect security key. Tap "Show" to verify what you typed.', true);
+      if (session) {
+        await db.auth.signOut();
       }
+      localStorage.removeItem('oga_admin_auth_time');
+      showLoginView();
     }
 
-    function logoutAdmin(isManual = false) {
-      localStorage.removeItem('oga_admin_auth_time');
-      document.getElementById('adminPassword').value = '';
+    function showLoginView() {
       document.getElementById('adminDashboardView').classList.add('hidden');
       document.getElementById('adminLoginView').classList.remove('hidden');
       document.body.classList.add('items-center', 'justify-center');
-      if (isManual) showToast('Admin session locked.');
+    }
+
+    function showDashboardView(staffEmail) {
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+      document.body.classList.remove('items-center', 'justify-center');
+      if (staffEmail) {
+        document.getElementById('signedInStaffEmail').innerText = `Signed in as ${staffEmail}`;
+      }
+      fetchAdminData();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+      const password = document.getElementById('adminPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+
+      btn.disabled = true;
+      btn.innerText = 'Verifying...';
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+
+      btn.disabled = false;
+      btn.innerText = 'Sign In';
+
+      if (error || !data.session) {
+        showAlert('Authentication Failed', error?.message || 'Invalid staff email or password.', true);
+        return;
+      }
+
+      localStorage.setItem('oga_admin_auth_time', Date.now().toString());
+      document.getElementById('adminPassword').value = '';
+      showDashboardView(data.user.email);
+    }
+
+    async function logoutAdmin(isManual = false) {
+      await db.auth.signOut();
+      localStorage.removeItem('oga_admin_auth_time');
+      document.getElementById('adminPassword').value = '';
+      showLoginView();
+      if (isManual) showToast('Staff portal locked.');
     }
 
     // --- FETCH ALL ADMIN DATA ---
@@ -813,8 +923,12 @@
 
       if (ordsRes.data) {
         adminOrdersCache = ordsRes.data;
-        const openCount = ordsRes.data.filter(o => o.status !== 'Dispatched').length;
-        document.getElementById('kpi-orders').innerText = openCount;
+        const unverifiedCount = ordsRes.data.filter(o => o.payment_status !== 'Paid').length;
+        document.getElementById('kpi-unverified').innerText = unverifiedCount;
+
+        const verifyTab = document.getElementById('ordTab-VERIFY');
+        verifyTab.innerText = unverifiedCount > 0 ? `Verify Payment (${unverifiedCount})` : 'Verify Payment';
+
         renderOrdersPipeline();
       }
 
@@ -823,7 +937,7 @@
       }
     }
 
-    // --- STORE SETTINGS: TRANSPORT & ORDER MARKUP ---
+    // --- STORE SETTINGS: BANK ACCOUNT, TRANSPORT & ORDER MARKUP ---
     function renderStoreSettings(settings) {
       const defaultZones = [
         { id: 'lagos_mainland', label: 'Lagos Mainland Dispatch', fee: 2500 },
@@ -831,8 +945,14 @@
         { id: 'interstate', label: 'Interstate Motor Park Waybill', fee: 6500 }
       ];
 
+      document.getElementById('settingBankName').value = settings?.bank_name || 'Moniepoint MFB';
+      document.getElementById('settingAccountNumber').value = settings?.bank_account_number || '0000000000';
+      document.getElementById('settingAccountName').value = settings?.bank_account_name || 'OgaMarket Logistics';
+      document.getElementById('enableManualTransfer').checked = settings?.enable_manual_transfer !== false;
+      document.getElementById('enablePaystack').checked = settings?.enable_paystack !== false;
+
       document.getElementById('globalOrderMarkup').value = settings ? Number(settings.order_markup_percent || 0) : 0;
-      document.getElementById('globalMarkupLabel').value = (settings && settings.order_markup_label) ? settings.order_markup_label : 'Market Sourcing & Packaging';
+      document.getElementById('globalMarkupLabel').value = settings?.order_markup_label || 'Market Sourcing & Packaging';
 
       const zones = (settings && Array.isArray(settings.delivery_zones) && settings.delivery_zones.length > 0)
         ? settings.delivery_zones
@@ -862,9 +982,13 @@
 
     async function saveStoreSettings(e) {
       e.preventDefault();
-      const btn = document.getElementById('saveSettingsBtn');
-      const markupPercent = parseFloat(document.getElementById('globalOrderMarkup').value) || 0;
-      const markupLabel = document.getElementById('globalMarkupLabel').value.trim() || 'Market Sourcing & Packaging';
+      const enableManual = document.getElementById('enableManualTransfer').checked;
+      const enablePaystack = document.getElementById('enablePaystack').checked;
+
+      if (!enableManual && !enablePaystack) {
+        showAlert('Payment Method Required', 'Please keep at least one payment method enabled for customers.', true);
+        return;
+      }
 
       const zoneRows = Array.from(document.querySelectorAll('#deliveryZonesContainer .zone-row'));
       if (zoneRows.length === 0) {
@@ -878,28 +1002,34 @@
         fee: parseFloat(row.querySelector('.zone-fee').value) || 0
       }));
 
+      const btn = document.getElementById('saveSettingsBtn');
       btn.disabled = true;
       btn.innerText = 'Saving Rules...';
 
       const { error } = await db.from('store_settings').upsert([{
         id: 1,
-        order_markup_percent: markupPercent,
-        order_markup_label: markupLabel,
+        bank_name: document.getElementById('settingBankName').value.trim(),
+        bank_account_number: document.getElementById('settingAccountNumber').value.trim(),
+        bank_account_name: document.getElementById('settingAccountName').value.trim(),
+        enable_manual_transfer: enableManual,
+        enable_paystack: enablePaystack,
+        order_markup_percent: parseFloat(document.getElementById('globalOrderMarkup').value) || 0,
+        order_markup_label: document.getElementById('globalMarkupLabel').value.trim() || 'Market Sourcing & Packaging',
         delivery_zones: zones,
         updated_at: new Date().toISOString()
       }]);
 
       btn.disabled = false;
-      btn.innerText = 'Save Transport & Markup Rules';
+      btn.innerText = 'Save Bank, Transport & Markup Rules';
 
       if (error) {
         showAlert('Save Failed', error.message, true);
       } else {
-        showToast('Checkout transportation fees & markup rules saved.');
+        showToast('Bank account, transport & markup settings saved.');
       }
     }
 
-    // --- ORDERS PIPELINE, CONFIRMATION & LOCKED DISPATCH ---
+    // --- ORDERS PIPELINE, PAYMENT PROOF APPROVAL & DISPATCH ---
     function filterOrders(mode) {
       currentOrderFilter = mode;
       document.querySelectorAll('.order-filter-btn').forEach(b => {
@@ -929,30 +1059,34 @@
 
     function renderOrdersPipeline() {
       const ctn = document.getElementById('ordersContainer');
-      let revenueTotal = 0;
+      let approvedRevenue = 0;
 
       adminOrdersCache.forEach(o => {
-        revenueTotal += getOrderNumbers(o).total;
+        if (o.payment_status === 'Paid') {
+          approvedRevenue += getOrderNumbers(o).total;
+        }
       });
-      document.getElementById('kpi-sales').innerHTML = '&#8358;' + revenueTotal.toLocaleString();
+      document.getElementById('kpi-sales').innerHTML = '&#8358;' + approvedRevenue.toLocaleString();
 
       const filtered = adminOrdersCache.filter(o => {
-        if (currentOrderFilter === 'OPEN') return o.status !== 'Dispatched';
+        if (currentOrderFilter === 'VERIFY') return o.payment_status !== 'Paid';
+        if (currentOrderFilter === 'OPEN') return o.payment_status === 'Paid' && o.status !== 'Dispatched';
         if (currentOrderFilter === 'DISPATCHED') return o.status === 'Dispatched';
         return true;
       });
 
       if (filtered.length === 0) {
-        ctn.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">No matching orders in this view.</p>';
+        ctn.innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">No matching orders in this view.</p>';
         return;
       }
 
       ctn.innerHTML = filtered.map(o => {
         const nums = getOrderNumbers(o);
+        const isPaid = o.payment_status === 'Paid';
         const isDispatched = o.status === 'Dispatched';
         const isPacked = o.status === 'Quality Checked & Packed';
-        const emailedArr = Array.isArray(o.emailed_statuses) ? o.emailed_statuses : [];
-        const mailSentForCurrent = emailedArr.includes(o.status) || isDispatched;
+        const hasProof = Boolean(o.payment_proof_url);
+        const isManual = o.payment_method === 'Bank Transfer' || hasProof;
 
         const itemsListHtml = Array.isArray(o.items)
           ? o.items.map(it =>
@@ -960,15 +1094,44 @@
             ).join('')
           : '';
 
-        let statusBadgeClass = 'bg-amber-100 border-amber-200 text-amber-800';
+        const paymentBadgeHtml = isPaid
+          ? `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+               <svg class="w-3 h-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+               <span>PAID (${escapeHtml(isManual ? 'TRANSFER' : 'PAYSTACK')})</span>
+             </span>`
+          : `<span class="inline-flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+               <svg class="w-3 h-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+               <span>AWAITING PAYMENT APPROVAL</span>
+             </span>`;
+
+        let statusBadgeClass = 'bg-slate-100 border-slate-200 text-slate-700';
+        if (o.status === 'Sourcing in Market') statusBadgeClass = 'bg-amber-50 border-amber-200 text-amber-800';
         if (isPacked) statusBadgeClass = 'bg-blue-50 border-blue-200 text-blue-800';
         if (isDispatched) statusBadgeClass = 'bg-emerald-100 border-emerald-300 text-brandGreenDark';
 
         let actionButtonsHtml = '';
-        if (isDispatched) {
-          actionButtonsHtml = `
+
+        if (hasProof) {
+          actionButtonsHtml += `
+            <button type="button" onclick="openProofViewer('${o.id}')" class="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-brandGreen text-slate-800 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition">
+              <svg class="w-3.5 h-3.5 text-brandGreen pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              <span>View Proof</span>
+            </button>
+          `;
+        }
+
+        if (!isPaid) {
+          actionButtonsHtml += `
+            <button type="button" onclick="promptApprovePayment('${o.id}')" class="inline-flex items-center gap-1 bg-brandGreen hover:bg-brandGreenDark text-white px-3 py-1 rounded-lg text-xs font-bold cursor-pointer active:scale-95 transition shadow-sm">
+              <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+              <span>Approve Payment</span>
+            </button>
+          `;
+        } else if (isDispatched) {
+          actionButtonsHtml += `
             <span class="inline-flex items-center gap-1 bg-emerald-50 text-brandGreen border border-emerald-200 px-2.5 py-1 rounded-lg text-[11px] font-extrabold">
-              🔒 Dispatched &bull; Mail Sent
+              <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+              <span>Dispatched &bull; Mail Sent</span>
             </span>
           `;
         } else {
@@ -986,26 +1149,33 @@
           `;
         }
 
+        const waybillNoteHtml = o.waybill_note
+          ? `<div class="flex items-center gap-1.5 text-[11px] text-brandGreen font-bold mt-1">
+               <svg class="w-3.5 h-3.5 flex-shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 001 1h1m0-1h2a1 1 0 001-1v-4l-3-4h-3v8zm0-8h.01"></path></svg>
+               <span>${escapeHtml(o.waybill_note)}</span>
+             </div>`
+          : '';
+
         return `
-        <article class="p-3.5 rounded-2xl border ${isDispatched ? 'border-emerald-200/80 bg-emerald-50/20' : 'border-slate-200/80 bg-white'} space-y-2.5 shadow-sm">
+        <article class="p-3.5 rounded-2xl border ${!isPaid ? 'border-amber-300 bg-amber-50/20' : (isDispatched ? 'border-emerald-200/80 bg-emerald-50/20' : 'border-slate-200/80 bg-white')} space-y-2.5 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <p class="font-extrabold text-sm text-slate-900">${escapeHtml(o.order_ref)} &mdash; ${escapeHtml(o.customer_name || 'Customer')}</p>
-                ${o.payment_ref ? '<span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">PAID</span>' : ''}
+                ${paymentBadgeHtml}
               </div>
               <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(o.email)} ${o.whatsapp ? `&bull; ${escapeHtml(o.whatsapp)}` : ''}</p>
               <p class="text-[11px] text-slate-600 mt-0.5"><strong>${escapeHtml(o.destination || 'Delivery')}:</strong> ${escapeHtml(o.delivery_address || '')}</p>
-              ${o.waybill_note ? `<p class="text-[11px] text-brandGreen font-bold mt-1">🚚 Note: ${escapeHtml(o.waybill_note)}</p>` : ''}
+              ${waybillNoteHtml}
             </div>
 
             <div class="flex gap-1.5 items-center flex-wrap">
               <span class="border font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full ${statusBadgeClass}">
-                ${escapeHtml(o.status)}${mailSentForCurrent && o.status !== 'Sourcing in Market' ? ' ✓' : ''}
+                ${escapeHtml(o.status)}
               </span>
               ${actionButtonsHtml}
               <button type="button" onclick="openEditOrderModal('${o.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer transition">
-                Edit Order
+                Edit
               </button>
             </div>
           </div>
@@ -1023,14 +1193,162 @@
       }).join('');
     }
 
-    function promptOrderStatusChange(orderId, targetStatus, pendingOrderPatch = null) {
-      if (processingOrderIds.has(String(orderId))) return;
+    // --- PAYMENT PROOF VIEWER & PAYMENT APPROVAL ---
+    function openProofViewer(orderId) {
+      const order = adminOrdersCache.find(o => String(o.id) === String(orderId));
+      if (!order || !order.payment_proof_url) return;
 
+      const nums = getOrderNumbers(order);
+      const isPaid = order.payment_status === 'Paid';
+      const url = order.payment_proof_url;
+      const isPdf = url.toLowerCase().split('?')[0].endsWith('.pdf');
+
+      document.getElementById('proofModalSub').innerText = `${order.order_ref} • Expected: ₦${nums.total.toLocaleString()}`;
+      document.getElementById('proofExternalLink').href = url;
+
+      const mediaCtn = document.getElementById('proofMediaContainer');
+      if (isPdf) {
+        mediaCtn.innerHTML = `
+          <div class="text-center p-6">
+            <svg class="w-12 h-12 text-brandGreen mx-auto mb-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            <p class="text-sm font-bold text-slate-800 mb-1">PDF Bank Receipt Uploaded</p>
+            <p class="text-xs text-slate-500">Tap "Open Original File" below to inspect the full PDF receipt.</p>
+          </div>
+        `;
+      } else {
+        mediaCtn.innerHTML = `<img src="${escapeHtml(url)}" alt="Payment transfer proof for ${escapeHtml(order.order_ref)}" class="max-h-96 w-auto rounded-xl object-contain" />`;
+      }
+
+      const badge = document.getElementById('proofStatusBadge');
+      if (isPaid) {
+        badge.className = 'text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        badge.innerText = 'Payment Approved';
+      } else {
+        badge.className = 'text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+        badge.innerText = 'Awaiting Verification';
+      }
+
+      const footer = document.getElementById('proofActionFooter');
+      if (isPaid) {
+        footer.innerHTML = `
+          <button type="button" onclick="closeProofViewer()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 py-3 rounded-xl font-bold cursor-pointer transition">
+            Close
+          </button>
+        `;
+      } else {
+        footer.innerHTML = `
+          <button type="button" onclick="closeProofViewer()" class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-bold cursor-pointer transition">
+            Close
+          </button>
+          <button type="button" onclick="closeProofViewer(); promptApprovePayment('${order.id}');" class="w-2/3 bg-brandGreen hover:bg-brandGreenDark text-white py-3 rounded-xl font-bold shadow-sm cursor-pointer transition active:scale-95 flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Approve Payment</span>
+          </button>
+        `;
+      }
+
+      const modal = document.getElementById('proofViewerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProofViewer() {
+      const modal = document.getElementById('proofViewerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function promptApprovePayment(orderId) {
+      if (processingOrderIds.has(String(orderId))) return;
       const order = adminOrdersCache.find(o => String(o.id) === String(orderId));
       if (!order) return;
 
+      if (order.payment_status === 'Paid') {
+        showToast(`${order.order_ref} payment is already approved.`);
+        return;
+      }
+
+      const nums = getOrderNumbers(order);
+      const emailedArr = Array.isArray(order.emailed_statuses) ? order.emailed_statuses : [];
+      const alreadyEmailed = emailedArr.includes('Payment Approved');
+
+      openBrandedConfirm({
+        eyebrow: 'Payment Verification',
+        title: `Approve ₦${nums.total.toLocaleString()} Payment?`,
+        message: `Confirm that you have received the bank transfer for ${order.order_ref} from ${order.customer_name || 'this customer'}.`,
+        fromStatus: 'Awaiting Verification',
+        toStatus: 'Paid • Sourcing',
+        showWaybillInput: false,
+        buyerEmail: order.email,
+        alreadyEmailed: alreadyEmailed,
+        confirmLabel: 'Yes, Approve Payment',
+        onConfirm: async () => {
+          await executePaymentApproval(orderId);
+        }
+      });
+    }
+
+    async function executePaymentApproval(orderId) {
+      const key = String(orderId);
+      if (processingOrderIds.has(key)) return;
+      processingOrderIds.add(key);
+
+      try {
+        const { data: freshOrder, error: fetchErr } = await db
+          .from('orders')
+          .select('id, order_ref, status, payment_status')
+          .eq('id', orderId)
+          .single();
+
+        if (fetchErr || !freshOrder) {
+          throw new Error(fetchErr?.message || 'Could not locate order.');
+        }
+
+        if (freshOrder.payment_status === 'Paid') {
+          await fetchAdminData();
+          showToast(`${freshOrder.order_ref} was already approved — duplicate mail prevented.`);
+          return;
+        }
+
+        const nextStatus = freshOrder.status === 'Awaiting Payment Approval'
+          ? 'Sourcing in Market'
+          : freshOrder.status;
+
+        const { data: updated, error: updateErr } = await db
+          .from('orders')
+          .update({
+            payment_status: 'Paid',
+            status: nextStatus
+          })
+          .eq('id', orderId)
+          .select();
+
+        if (updateErr) throw new Error(updateErr.message);
+        if (!updated || updated.length === 0) {
+          throw new Error('Approval blocked. Please verify you are signed in as staff.');
+        }
+
+        await fetchAdminData();
+        showToast(`${freshOrder.order_ref} payment approved • Buyer notified silently.`);
+      } catch (err) {
+        showAlert('Approval Failed', err.message, true);
+      } finally {
+        processingOrderIds.delete(key);
+      }
+    }
+
+    function promptOrderStatusChange(orderId, targetStatus, pendingOrderPatch = null) {
+      if (processingOrderIds.has(String(orderId))) return;
+      const order = adminOrdersCache.find(o => String(o.id) === String(orderId));
+      if (!order) return;
+
+      if (order.payment_status !== 'Paid') {
+        showAlert('Payment Not Approved', `Please approve payment for ${order.order_ref} before moving it to "${targetStatus}".`, true);
+        return;
+      }
+
       if (order.status === 'Dispatched') {
-        showAlert('Order Locked', `Order ${order.order_ref} has already been Dispatched and cannot be changed.`, true);
+        showAlert('Order Locked', `Order ${order.order_ref} has already been Dispatched and cannot be reverted.`, true);
         return;
       }
 
@@ -1045,7 +1363,7 @@
 
       openBrandedConfirm({
         eyebrow: isDispatching ? 'Final Dispatch Confirmation' : 'Order Stage Confirmation',
-        title: isDispatching ? `Dispatch ${order.order_ref}?` : `Update ${order.order_ref} Status?`,
+        title: isDispatching ? `Dispatch ${order.order_ref}?` : `Update ${order.order_ref} Stage?`,
         message: `Are you sure you want to move ${order.customer_name || 'this customer'}'s order to "${targetStatus}"?`,
         fromStatus: order.status,
         toStatus: targetStatus,
@@ -1070,10 +1388,9 @@
       processingOrderIds.add(key);
 
       try {
-        // Fresh server check to guarantee idempotency across multiple open tabs/phones
         const { data: freshOrder, error: fetchErr } = await db
           .from('orders')
-          .select('id, order_ref, status, emailed_statuses')
+          .select('id, order_ref, status, payment_status')
           .eq('id', orderId)
           .single();
 
@@ -1101,7 +1418,7 @@
 
         if (updateErr) throw new Error(updateErr.message);
         if (!updatedRows || updatedRows.length === 0) {
-          throw new Error('Update blocked by database policy. Please run the SQL upgrade script in Supabase.');
+          throw new Error('Update blocked. Please confirm you are signed in as staff.');
         }
 
         closeEditOrderModal();
@@ -1131,13 +1448,18 @@
       document.getElementById('editOrderRefSub').innerText = `${o.order_ref} • ${o.email}`;
 
       const statusSelect = document.getElementById('editOrdStatus');
-      statusSelect.value = isDispatched ? 'Dispatched' : (
-        ['Sourcing in Market', 'Quality Checked & Packed', 'Dispatched'].includes(o.status)
-          ? o.status
-          : 'Sourcing in Market'
-      );
+      const allowedStatuses = ['Awaiting Payment Approval', 'Sourcing in Market', 'Quality Checked & Packed', 'Dispatched'];
+      statusSelect.value = isDispatched ? 'Dispatched' : (allowedStatuses.includes(o.status) ? o.status : 'Sourcing in Market');
       statusSelect.disabled = isDispatched;
-      document.getElementById('editOrdLockNotice').classList.toggle('hidden', !isDispatched);
+
+      const lockNotice = document.getElementById('editOrdLockNotice');
+      if (isDispatched) {
+        lockNotice.classList.remove('hidden');
+        lockNotice.classList.add('flex');
+      } else {
+        lockNotice.classList.add('hidden');
+        lockNotice.classList.remove('flex');
+      }
 
       document.getElementById('editOrdWaybill').value = o.waybill_note || '';
       document.getElementById('editOrdCustName').value = o.customer_name || '';
@@ -1198,8 +1520,7 @@
         status: chosenStatus
       };
 
-      // If status is changing to a new stage, require branded confirmation before updating & silently emailing
-      if (chosenStatus !== existing.status) {
+      if (chosenStatus !== existing.status && ['Quality Checked & Packed', 'Dispatched'].includes(chosenStatus)) {
         promptOrderStatusChange(orderId, chosenStatus, patch);
         return;
       }
@@ -1212,7 +1533,7 @@
       btn.innerText = 'Save Order Details';
     }
 
-    // --- PRODUCT CREATION, FULL EDITING & DELETION ---
+    // --- PRODUCT CREATION, EDITING & DELETION ---
     function calcNewProdPrice() {
       const cost = parseFloat(document.getElementById('newProdCost').value) || 0;
       const markup = parseFloat(document.getElementById('newProdMarkup').value) || 0;
@@ -1425,14 +1746,13 @@
         .select();
 
       if (error || !data || data.length === 0) {
-        showAlert('Price Update Failed', error?.message || 'Blocked by database policy.', true);
+        showAlert('Price Update Failed', error?.message || 'Please confirm you are signed in as staff.', true);
       } else {
         await fetchAdminData();
         showToast(`${prod.name} updated to ₦${newPrice.toLocaleString()}.`);
       }
     }
 
-    // --- FULL PRODUCT EDIT MODAL LOGIC ---
     function openEditProductModal(productId) {
       const prod = adminProductsCache.find(p => String(p.id) === String(productId));
       if (!prod) return;
@@ -1552,7 +1872,7 @@
 
         if (error) throw new Error(error.message);
         if (!data || data.length === 0) {
-          throw new Error('Update blocked by database policy. Please run the SQL upgrade script in Supabase.');
+          throw new Error('Update blocked. Please confirm you are signed in as staff.');
         }
 
         closeEditProductModal();
@@ -1566,7 +1886,6 @@
       }
     }
 
-    // --- PRODUCT DELETION WITH BRANDED CONFIRMATION ---
     function promptDeleteProduct(productId) {
       if (processingProductIds.has(String(productId))) return;
       const prod = adminProductsCache.find(p => String(p.id) === String(productId));
@@ -1575,7 +1894,7 @@
       openBrandedConfirm({
         eyebrow: 'Catalog Removal',
         title: `Delete "${prod.name}"?`,
-        message: 'This item and its options will be permanently removed from the live storefront. Past customer order records will remain intact.',
+        message: 'This item and its options will be permanently removed from the live storefront. Past customer order records remain intact.',
         isDanger: true,
         confirmLabel: 'Yes, Delete Item',
         onConfirm: async () => {
@@ -1589,7 +1908,7 @@
 
             if (error) throw new Error(error.message);
             if (!data || data.length === 0) {
-              throw new Error('Delete blocked by database policy. Please run the SQL upgrade script in Supabase.');
+              throw new Error('Delete blocked. Please confirm you are signed in as staff.');
             }
 
             await fetchAdminData();
@@ -1603,7 +1922,6 @@
       });
     }
 
-    // --- NEWSLETTER BROADCAST ---
     async function handleSendNewsletter(e) {
       e.preventDefault();
       const subject = document.getElementById('nlSubject').value.trim();
