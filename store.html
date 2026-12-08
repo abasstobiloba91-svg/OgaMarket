@@ -1,27 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <!-- Open Graph / WhatsApp / Facebook Preview -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://ogamarket.com.ng/" />
-<meta property="og:title" content="OgaMarket | Shop Fresh Foodstuffs Like The Oga" />
-<meta property="og:description" content="Direct open-market foodstuff sourcing, guaranteed quality, and express delivery across Lagos and interstate." />
-<meta property="og:image" content="https://pbrrysybqwsqdxuuedci.supabase.co/storage/v1/object/public/product-images/ogamarket-preview.png" />
-<meta property="og:image:secure_url" content="https://pbrrysybqwsqdxuuedci.supabase.co/storage/v1/object/public/product-images/ogamarket-preview.png" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-
-<!-- Twitter / X Cards -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content="https://ogamarket.com.ng/" />
-<meta name="twitter:title" content="OgaMarket | Shop Fresh Foodstuffs Like The Oga" />
-<meta name="twitter:description" content="Direct open-market foodstuff sourcing, guaranteed quality, and express delivery across Lagos and interstate." />
-<meta name="twitter:image" content="https://pbrrysybqwsqdxuuedci.supabase.co/storage/v1/object/public/product-images/ogamarket-preview.png" />
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>OgaMarket | Online Store</title>
+  <meta name="description" content="Shop fresh foodstuffs, combo bundles, and open-market ingredients in Lagos with express doorstep dispatch and interstate waybills." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ogamarket.com.ng/store" />
+  <meta property="og:title" content="OgaMarket | Shop Fresh Foodstuffs Like The Oga" />
+  <meta property="og:description" content="Direct open-market foodstuff sourcing, combo bundles, guaranteed quality, and express delivery across Lagos and interstate." />
+  <meta property="og:image" content="https://pbrrysybqwsqdxuuedci.supabase.co/storage/v1/object/public/product-images/ogamarket-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pbrrysybqwsqdxuuedci.supabase.co/storage/v1/object/public/product-images/ogamarket-preview.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://js.paystack.co/v1/inline.js"></script>
@@ -49,12 +40,12 @@
   </style>
 </head>
 <body class="bg-surfaceBg text-slate-800 antialiased font-sans relative overflow-x-hidden min-h-screen pb-24 sm:pb-0">
-  <div class="bg-blob-1"></div>
+  <div class="bg-blob-1" aria-hidden="true"></div>
 
   <header class="sticky top-0 z-40 glass-nav shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
       <a href="/" class="flex items-center gap-2 sm:gap-3 cursor-pointer">
-        <svg class="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="50" cy="56" r="32" stroke="#085A36" stroke-width="12"></circle>
           <circle cx="50" cy="56" r="32" stroke="#F2A900" stroke-width="12" stroke-dasharray="10 6"></circle>
           <path d="M40 32C40 26 44 22 50 22C56 22 60 26 60 32" stroke="#085A36" stroke-width="4" stroke-linecap="round"></path>
@@ -64,79 +55,94 @@
       </a>
       <div class="flex items-center gap-3">
         <a href="track" class="hidden sm:inline-flex text-xs font-semibold text-slate-500 hover:text-slate-800 px-3 py-2.5 rounded-xl hover:bg-slate-100 cursor-pointer">Track Order</a>
-        <button id="cartBtnTop" type="button" onclick="openCart()" class="bg-brandGreen text-white px-4 py-2 rounded-xl font-bold text-sm shadow-sm flex items-center gap-2 cursor-pointer active:scale-95 transition-transform">
+        <button id="cartBtnTop" type="button" onclick="openCart()" aria-label="Open shopping bag" class="bg-brandGreen text-white px-4 py-2 rounded-xl font-bold text-sm shadow-sm flex items-center gap-2 cursor-pointer active:scale-95 transition-transform">
           <span class="hidden sm:inline">Bag</span>
-          <svg class="w-4 h-4 sm:hidden pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          <svg class="w-4 h-4 sm:hidden pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
           <span id="cartCountBadge" class="bg-brandGold text-slate-900 text-xs px-2 py-0.5 rounded-full font-black">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <nav class="sm:hidden fixed bottom-0 left-0 w-full glass-nav z-[50] flex items-center justify-around px-2 h-16 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+  <nav aria-label="Mobile Navigation" class="sm:hidden fixed bottom-0 left-0 w-full glass-nav z-[50] flex items-center justify-around px-2 h-16 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
     <a href="/" class="flex flex-col items-center justify-center flex-1 h-full text-slate-500 hover:text-brandGreen cursor-pointer active:scale-95 transition-transform">
-      <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+      <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
       <span class="text-[10px] font-bold mt-1 pointer-events-none">Home</span>
     </a>
-    <a href="store" class="flex flex-col items-center justify-center flex-1 h-full text-brandGreen cursor-pointer active:scale-95 transition-transform">
-      <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+    <a href="store" aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full text-brandGreen cursor-pointer active:scale-95 transition-transform">
+      <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
       <span class="text-[10px] font-bold mt-1 pointer-events-none">Store</span>
     </a>
     <a href="track" class="flex flex-col items-center justify-center flex-1 h-full text-slate-500 hover:text-brandGreen cursor-pointer active:scale-95 transition-transform">
-      <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 001 1h1m0-1h2a1 1 0 001-1v-4l-3-4h-3v8zm0-8h.01"></path></svg>
+      <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 001 1h1m0-1h2a1 1 0 001-1v-4l-3-4h-3v8zm0-8h.01"></path></svg>
       <span class="text-[10px] font-bold mt-1 pointer-events-none">Track</span>
     </a>
   </nav>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-10 flex-grow w-full">
-    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+    <h1 class="sr-only">OgaMarket Fresh Produce &amp; Combo Store</h1>
+    <div role="tablist" aria-label="Product Categories" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
       <button type="button" onclick="filterCategory('ALL')" id="tab-ALL" class="category-tab px-4 py-2 rounded-xl text-xs font-bold bg-brandGreen text-white whitespace-nowrap cursor-pointer active:scale-95">All</button>
-      <button type="button" onclick="filterCategory('SWALLOWS')" id="tab-SWALLOWS" class="category-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer active:scale-95">Grains & Tubers</button>
-      <button type="button" onclick="filterCategory('SOUPS')" id="tab-SOUPS" class="category-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer active:scale-95">Soups & Spices</button>
+      <button type="button" onclick="filterCategory('COMBOS')" id="tab-COMBOS" class="category-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer active:scale-95">Combos &amp; Bundles</button>
+      <button type="button" onclick="filterCategory('SWALLOWS')" id="tab-SWALLOWS" class="category-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer active:scale-95">Grains &amp; Tubers</button>
+      <button type="button" onclick="filterCategory('SOUPS')" id="tab-SOUPS" class="category-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 whitespace-nowrap cursor-pointer active:scale-95">Soups &amp; Spices</button>
     </div>
-    
+
     <div id="loader" class="text-center py-12 text-slate-400 font-bold">Loading live market inventory...</div>
-    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+    <section id="productGrid" aria-label="Products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></section>
   </main>
 
   <!-- LEAD CAPTURE (DISCOUNT) MODAL -->
-  <div id="discountModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm overflow-y-auto">
+  <div id="discountModal" role="dialog" aria-modal="true" aria-labelledby="discountTitle" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl relative">
-      <button type="button" onclick="skipDiscount()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 font-bold text-2xl cursor-pointer leading-none">&times;</button>
+      <button type="button" onclick="skipDiscount()" aria-label="Close voucher popup" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 font-bold text-2xl cursor-pointer leading-none">&times;</button>
       <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-        <span class="text-3xl">🎁</span>
+        <span class="text-3xl" aria-hidden="true">🎁</span>
       </div>
-      <h3 class="text-2xl font-extrabold mb-2 text-slate-900">Get ₦500 Off!</h3>
+      <h2 id="discountTitle" class="text-2xl font-extrabold mb-2 text-slate-900">Get &#8358;500 Off!</h2>
       <p class="text-sm text-slate-600 mb-6">Enter your details to unlock your first-timer market discount voucher.</p>
       <form id="discountForm" onsubmit="handleDiscountSubmit(event)" class="space-y-4">
-        <input type="text" id="leadName" required placeholder="First Name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-center"/>
-        <input type="email" id="leadEmail" required placeholder="Email Address" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-center"/>
+        <div>
+          <label for="leadName" class="sr-only">First Name</label>
+          <input type="text" id="leadName" required placeholder="First Name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-center" />
+        </div>
+        <div>
+          <label for="leadEmail" class="sr-only">Email Address</label>
+          <input type="email" id="leadEmail" required placeholder="Email Address" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-center" />
+        </div>
         <button id="claimDiscountBtn" type="submit" class="w-full bg-brandGreen text-white py-3.5 rounded-xl font-bold shadow-md cursor-pointer active:scale-95 transition mt-2 text-sm">Claim My Discount</button>
       </form>
       <button type="button" onclick="skipDiscount()" class="mt-4 text-xs font-bold text-slate-400 hover:text-slate-700 cursor-pointer">No thanks, I'll pay full price</button>
     </div>
   </div>
 
-  <!-- PRODUCT DETAILS MODAL -->
-  <div id="detailsModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+  <!-- PRODUCT DETAILS & VARIANT SELECTOR MODAL -->
+  <div id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsName" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-md w-full p-6 text-left my-8 shadow-2xl relative bg-white flex flex-col">
-      <button type="button" onclick="closeDetails()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 font-bold text-2xl cursor-pointer leading-none z-10">&times;</button>
-      <div id="detailsImages" class="flex overflow-x-auto snap-x snap-mandatory gap-2 no-scrollbar mb-4 -mx-2 px-2"></div>
-      <h3 id="detailsName" class="text-xl font-extrabold text-slate-900 leading-tight mb-1"></h3>
+      <button type="button" onclick="closeDetails()" aria-label="Close details" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 font-bold text-2xl cursor-pointer leading-none z-10">&times;</button>
+      <div id="detailsImages" class="flex overflow-x-auto snap-x snap-mandatory gap-2 mb-4 -mx-2 px-2"></div>
+      <h2 id="detailsName" class="text-xl font-extrabold text-slate-900 leading-tight mb-1"></h2>
       <p id="detailsGauge" class="text-xs text-slate-500 mb-2"></p>
       <p id="detailsPrice" class="text-lg font-extrabold font-mono text-brandGreen mb-4"></p>
+
+      <!-- VARIANT / COMBO PICKER -->
+      <div id="detailsVariantsWrap" class="hidden mb-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Choose Option / Combo Size</p>
+        <div id="detailsVariantsList" class="grid grid-cols-1 gap-2"></div>
+      </div>
+
       <p id="detailsDesc" class="text-sm text-slate-700 leading-relaxed mb-6 whitespace-pre-line"></p>
       <div id="detailsActionBtn" class="mt-auto"></div>
     </div>
   </div>
 
   <!-- CART SLIDE-OVER -->
-  <div id="cartModal" class="fixed inset-0 z-[70] hidden">
+  <div id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartHeading" class="fixed inset-0 z-[70] hidden">
     <div onclick="closeCart()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm cursor-pointer"></div>
     <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col z-10">
       <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-        <h2 class="text-lg font-extrabold text-slate-900">Your Shopping Bag</h2>
-        <button type="button" onclick="closeCart()" class="text-slate-400 hover:text-slate-700 font-bold p-2 text-2xl cursor-pointer leading-none">&times;</button>
+        <h2 id="cartHeading" class="text-lg font-extrabold text-slate-900">Your Shopping Bag</h2>
+        <button type="button" onclick="closeCart()" aria-label="Close shopping bag" class="text-slate-400 hover:text-slate-700 font-bold p-2 text-2xl cursor-pointer leading-none">&times;</button>
       </div>
       <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-5 space-y-3"></div>
       <div class="p-5 bg-slate-50 border-t border-slate-100">
@@ -145,7 +151,7 @@
           <span id="cartDiscountText" class="font-mono font-extrabold">-&#8358;0</span>
         </div>
         <div class="flex justify-between font-bold mb-4 text-base">
-          <span>Subtotal:</span>
+          <span>Items Subtotal:</span>
           <span id="cartSubtotalText" class="font-mono text-brandGreen font-extrabold text-lg">&#8358;0</span>
         </div>
         <button id="checkoutTriggerBtn" type="button" onclick="openCheckout()" class="w-full bg-brandGreen text-white py-4 rounded-xl font-bold shadow-md cursor-pointer active:scale-95 transition">Proceed to Checkout</button>
@@ -154,28 +160,64 @@
   </div>
 
   <!-- CHECKOUT MODAL -->
-  <div id="checkoutModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+  <div id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutHeading" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-6 text-left my-8 shadow-2xl relative bg-white">
-      <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 font-bold text-2xl cursor-pointer leading-none">&times;</button>
-      <h3 class="text-xl font-extrabold mb-4 text-slate-900">Delivery Details</h3>
+      <button type="button" onclick="closeCheckout()" aria-label="Close checkout" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 font-bold text-2xl cursor-pointer leading-none">&times;</button>
+      <h2 id="checkoutHeading" class="text-xl font-extrabold mb-4 text-slate-900">Delivery Details</h2>
       <form id="checkoutForm" onsubmit="handleCheckout(event)" class="space-y-4">
-        <input type="text" id="custName" required placeholder="Full Name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"/>
-        <input type="email" id="custEmail" required placeholder="Email Address" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"/>
-        <input type="tel" id="custWhatsApp" required placeholder="WhatsApp Number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"/>
-        <select id="custDestination" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 font-semibold text-sm">
-          <option value="lagos">Lagos Doorstep Dispatch (&#8358;2,500)</option>
-          <option value="interstate">Interstate Motor Park Waybill (&#8358;6,500)</option>
-        </select>
-        <textarea id="custAddress" required placeholder="Full Delivery Address" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" rows="3"></textarea>
+        <div>
+          <label for="custName" class="sr-only">Full Name</label>
+          <input type="text" id="custName" required placeholder="Full Name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3" />
+        </div>
+        <div>
+          <label for="custEmail" class="sr-only">Email Address</label>
+          <input type="email" id="custEmail" required placeholder="Email Address" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3" />
+        </div>
+        <div>
+          <label for="custWhatsApp" class="sr-only">WhatsApp Number</label>
+          <input type="tel" id="custWhatsApp" required placeholder="WhatsApp Number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3" />
+        </div>
+        <div>
+          <label for="custDestination" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Delivery Zone</label>
+          <select id="custDestination" onchange="refreshCheckoutBreakdown()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 font-semibold text-sm"></select>
+        </div>
+        <div>
+          <label for="custAddress" class="sr-only">Full Delivery Address</label>
+          <textarea id="custAddress" required placeholder="Full Delivery Address" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" rows="3"></textarea>
+        </div>
 
         <!-- SINGLE-USE PROMO VOUCHER SECTION -->
         <div class="pt-2 border-t border-slate-100">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Promo Voucher</label>
+          <label for="promoCodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Promo Voucher</label>
           <div class="flex gap-2">
             <input type="text" id="promoCodeInput" placeholder="e.g. OGA-XXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 uppercase font-mono text-sm outline-none focus:border-brandGreen" />
             <button type="button" id="applyPromoBtn" onclick="validatePromoCode()" class="bg-brandGreen text-white text-xs px-4 py-2.5 rounded-xl font-bold hover:bg-brandGreenDark transition cursor-pointer active:scale-95">Apply</button>
           </div>
           <p id="promoFeedback" class="text-xs mt-1.5 hidden"></p>
+        </div>
+
+        <!-- LIVE BACKEND FEE BREAKDOWN -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2 text-sm">
+          <div class="flex justify-between text-slate-600">
+            <span>Items Subtotal</span>
+            <span id="coSubtotal" class="font-mono font-semibold">&#8358;0</span>
+          </div>
+          <div id="coMarkupRow" class="hidden justify-between text-slate-600">
+            <span id="coMarkupLabel">Market Sourcing &amp; Packaging</span>
+            <span id="coMarkupAmount" class="font-mono font-semibold">&#8358;0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Transportation Fee</span>
+            <span id="coDeliveryFee" class="font-mono font-semibold">&#8358;0</span>
+          </div>
+          <div id="coDiscountRow" class="hidden justify-between text-brandGreen font-semibold">
+            <span>Voucher Discount</span>
+            <span id="coDiscountAmount" class="font-mono">-&#8358;0</span>
+          </div>
+          <div class="flex justify-between text-slate-900 font-extrabold text-base pt-2 border-t border-slate-200">
+            <span>Total Payable</span>
+            <span id="coTotalPayable" class="font-mono text-brandGreen">&#8358;0</span>
+          </div>
         </div>
 
         <button id="submitOrderBtn" type="submit" class="w-full bg-brandGreen text-white py-4 rounded-xl font-bold shadow-md cursor-pointer active:scale-95 transition">Pay with Paystack</button>
@@ -184,17 +226,17 @@
   </div>
 
   <!-- CUSTOM ALERTS -->
-  <div id="customAlert" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div id="customAlert" role="dialog" aria-modal="true" aria-labelledby="alertTitle" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative overflow-hidden">
       <div id="alertTopBar" class="absolute top-0 left-0 w-full h-1.5 bg-brandGreen"></div>
       <h3 id="alertTitle" class="text-xl font-extrabold mb-2 mt-2 text-slate-900">Notice</h3>
       <p id="alertMessage" class="text-sm text-slate-600 mb-6 break-words">Message</p>
-      <button onclick="closeAlert()" class="w-full bg-brandGreen text-white py-3 rounded-xl font-bold shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95 mt-2">Got it</button>
+      <button type="button" onclick="closeAlert()" class="w-full bg-brandGreen text-white py-3 rounded-xl font-bold shadow-sm cursor-pointer hover:bg-brandGreenDark transition active:scale-95 mt-2">Got it</button>
     </div>
   </div>
 
-  <button type="button" class="fixed bottom-20 sm:bottom-8 right-4 sm:right-8 bg-black text-white p-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-transform z-40 flex items-center gap-2 cursor-pointer" onclick="showAlert('OgaMarket Concierge', 'Our market concierge line is active on WhatsApp: +234 800 OGAMARKET')">
-    <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+  <button type="button" aria-label="Chat with OgaMarket Concierge" class="fixed bottom-20 sm:bottom-8 right-4 sm:right-8 bg-black text-white p-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-transform z-40 flex items-center gap-2 cursor-pointer" onclick="showAlert('OgaMarket Concierge', 'Our market concierge line is active on WhatsApp: +234 800 OGAMARKET')">
+    <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
     <span class="font-bold text-sm hidden sm:inline-block pointer-events-none">Chat with us</span>
   </button>
 
@@ -203,17 +245,43 @@
     const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBicnJ5c3licXdzcWR4dXVlZGNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1MzkwOTEsImV4cCI6MjEwOTExNTA5MX0.laJXb1cFo9uiZGydu4_eUCSGzecIkV6RZFmElm21KWM';
     const db = window.supabase.createClient(supabaseUrl, supabaseKey);
 
-    // Active Paystack Public Test Key
     const PAYSTACK_PUBLIC_KEY = 'pk_test_9655c379ea9cd802ab0ac883a13fc2fa1c2558ff';
 
     let catalog = [];
-    let cart = JSON.parse(localStorage.getItem('ogamarket_cart')) || [];
+    let cart = (JSON.parse(localStorage.getItem('ogamarket_cart')) || []).map(c => ({
+      ...c,
+      cartKey: c.cartKey || String(c.id)
+    }));
     let currentCategory = 'ALL';
     let detailsIdOpened = null;
-    let pendingCartActionId = null;
+    let activeVariantId = null;
+    let pendingCartAction = null;
 
     let appliedDiscount = 0;
     let validatedPromoCode = null;
+
+    let storeSettings = {
+      order_markup_percent: 0,
+      order_markup_label: 'Market Sourcing & Packaging',
+      delivery_zones: [
+        { id: 'lagos_mainland', label: 'Lagos Mainland Dispatch', fee: 2500 },
+        { id: 'lagos_island', label: 'Lagos Island Dispatch', fee: 3500 },
+        { id: 'interstate', label: 'Interstate Motor Park Waybill', fee: 6500 }
+      ]
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function makeCartKey(productId, variantId) {
+      return variantId ? `${productId}::${variantId}` : String(productId);
+    }
 
     function showAlert(title, message, isError = false) {
       document.getElementById('alertTitle').innerText = title;
@@ -222,16 +290,39 @@
       document.getElementById('customAlert').classList.remove('hidden');
       document.getElementById('customAlert').classList.add('flex');
     }
-    function closeAlert() { document.getElementById('customAlert').classList.add('hidden'); document.getElementById('customAlert').classList.remove('flex'); }
+
+    function closeAlert() {
+      document.getElementById('customAlert').classList.add('hidden');
+      document.getElementById('customAlert').classList.remove('flex');
+    }
 
     async function init() {
-      await fetchProducts();
+      await Promise.all([fetchStoreSettings(), fetchProducts()]);
+      populateDeliveryZones();
       updateCartUI();
-      
+
       const knownEmail = localStorage.getItem('oga_user_email');
       const knownName = localStorage.getItem('oga_user_name');
-      if(knownEmail) document.getElementById('custEmail').value = knownEmail;
-      if(knownName) document.getElementById('custName').value = knownName;
+      if (knownEmail) document.getElementById('custEmail').value = knownEmail;
+      if (knownName) document.getElementById('custName').value = knownName;
+    }
+
+    async function fetchStoreSettings() {
+      const { data } = await db.from('store_settings').select('*').eq('id', 1).maybeSingle();
+      if (data) {
+        storeSettings.order_markup_percent = Number(data.order_markup_percent) || 0;
+        storeSettings.order_markup_label = data.order_markup_label || 'Market Sourcing & Packaging';
+        if (Array.isArray(data.delivery_zones) && data.delivery_zones.length > 0) {
+          storeSettings.delivery_zones = data.delivery_zones;
+        }
+      }
+    }
+
+    function populateDeliveryZones() {
+      const select = document.getElementById('custDestination');
+      select.innerHTML = storeSettings.delivery_zones.map(z =>
+        `<option value="${escapeHtml(z.id)}">${escapeHtml(z.label)} (&#8358;${Number(z.fee).toLocaleString()})</option>`
+      ).join('');
     }
 
     async function fetchProducts() {
@@ -252,36 +343,51 @@
     function renderProducts() {
       const grid = document.getElementById('productGrid');
       const filtered = catalog.filter(item => currentCategory === 'ALL' || item.category === currentCategory);
-      
+
       grid.innerHTML = filtered.map(item => {
-        const cartItem = cart.find(c => String(c.id) === String(item.id));
-        const qty = cartItem ? cartItem.quantity : 0;
-        
+        const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+        const totalInBag = cart
+          .filter(c => String(c.id) === String(item.id))
+          .reduce((acc, cur) => acc + (cur.quantity || 0), 0);
+
+        const displayPrice = hasVariants
+          ? Math.min(...item.variants.map(v => Number(v.price) || Number(item.price)))
+          : Number(item.price);
+
         let btnHtml = '';
-        if(qty > 0) {
+        if (hasVariants) {
+          btnHtml = `
+            <button type="button" onclick="openDetails('${item.id}')" class="w-full bg-brandGreen text-white py-2 sm:py-2.5 rounded-lg font-bold text-xs sm:text-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5 h-9 sm:h-10">
+              <span>${totalInBag > 0 ? `Options (${totalInBag} in Bag)` : 'Choose Option'}</span>
+            </button>
+          `;
+        } else if (totalInBag > 0) {
+          const singleKey = makeCartKey(item.id, null);
           btnHtml = `
             <div class="flex items-center justify-between bg-brandGreen text-white rounded-lg overflow-hidden shadow-sm h-9 sm:h-10">
-              <button type="button" onclick="updateQuantity('${item.id}', -1, event)" class="w-10 h-full font-bold hover:bg-brandGreenDark transition active:scale-95">-</button>
-              <span class="font-bold text-sm pointer-events-none">${qty}</span>
-              <button type="button" onclick="updateQuantity('${item.id}', 1, event)" class="w-10 h-full font-bold hover:bg-brandGreenDark transition active:scale-95">+</button>
+              <button type="button" onclick="updateQuantityByKey('${singleKey}', -1, event)" class="w-10 h-full font-bold hover:bg-brandGreenDark transition active:scale-95">-</button>
+              <span class="font-bold text-sm pointer-events-none">${totalInBag}</span>
+              <button type="button" onclick="updateQuantityByKey('${singleKey}', 1, event)" class="w-10 h-full font-bold hover:bg-brandGreenDark transition active:scale-95">+</button>
             </div>
           `;
         } else {
-          btnHtml = `<button type="button" onclick="triggerAddToCart('${item.id}', event)" class="w-full bg-brandGreen text-white py-2 sm:py-2.5 rounded-lg font-bold text-xs sm:text-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5 h-9 sm:h-10">Add to Bag</button>`;
+          btnHtml = `<button type="button" onclick="triggerAddToCart('${item.id}', null, event)" class="w-full bg-brandGreen text-white py-2 sm:py-2.5 rounded-lg font-bold text-xs sm:text-sm active:scale-95 transition cursor-pointer flex items-center justify-center gap-1.5 h-9 sm:h-10">Add to Bag</button>`;
         }
 
         return `
-        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm bg-white cursor-pointer hover:shadow-md transition" onclick="openDetails('${item.id}')">
-          <img src="${item.image}" class="h-32 sm:h-48 w-full object-cover pointer-events-none"/>
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm bg-white cursor-pointer hover:shadow-md transition relative" onclick="openDetails('${item.id}')">
+          ${item.category === 'COMBOS' ? '<span class="absolute top-2 left-2 bg-brandGold text-slate-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm z-10">COMBO</span>' : ''}
+          ${hasVariants ? `<span class="absolute top-2 right-2 bg-white/90 backdrop-blur text-brandGreen text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm z-10">${item.variants.length} Options</span>` : ''}
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="h-32 sm:h-48 w-full object-cover pointer-events-none" />
           <div class="p-3 sm:p-4 pointer-events-none">
-            <h3 class="font-bold text-xs sm:text-sm text-slate-900 leading-tight mb-1 truncate">${item.name}</h3>
-            <p class="text-[10px] sm:text-xs text-slate-500 mb-2 truncate">${item.gauge}</p>
-            <p class="text-sm sm:text-lg font-extrabold font-mono text-brandGreen">&#8358;${Number(item.price).toLocaleString()}</p>
+            <h2 class="font-bold text-xs sm:text-sm text-slate-900 leading-tight mb-1 truncate">${escapeHtml(item.name)}</h2>
+            <p class="text-[10px] sm:text-xs text-slate-500 mb-2 truncate">${escapeHtml(item.gauge)}</p>
+            <p class="text-sm sm:text-lg font-extrabold font-mono text-brandGreen">${hasVariants ? '<span class="text-[10px] font-sans font-semibold text-slate-500 mr-1">From</span>' : ''}&#8358;${displayPrice.toLocaleString()}</p>
           </div>
           <div class="p-3 pt-0">
             ${btnHtml}
           </div>
-        </div>`;
+        </article>`;
       }).join('');
     }
 
@@ -291,50 +397,53 @@
         btn.classList.remove('bg-brandGreen', 'text-white');
         btn.classList.add('bg-white', 'text-slate-600');
       });
-      document.getElementById('tab-' + cat).classList.add('bg-brandGreen', 'text-white');
-      document.getElementById('tab-' + cat).classList.remove('bg-white', 'text-slate-600');
+      const activeBtn = document.getElementById('tab-' + cat);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-brandGreen', 'text-white');
+        activeBtn.classList.remove('bg-white', 'text-slate-600');
+      }
       renderProducts();
     }
 
-    function triggerAddToCart(id, e) {
-      if(e) e.stopPropagation();
+    function triggerAddToCart(productId, variantId = null, e = null) {
+      if (e) e.stopPropagation();
       const isKnown = localStorage.getItem('oga_user_email');
       const skippedDiscount = sessionStorage.getItem('oga_skipped_discount');
-      
-      if(!isKnown && !skippedDiscount) {
-        pendingCartActionId = id;
+
+      if (!isKnown && !skippedDiscount) {
+        pendingCartAction = { productId, variantId };
         document.getElementById('discountModal').classList.remove('hidden');
         document.getElementById('discountModal').classList.add('flex');
       } else {
-        executeAddToCart(id);
+        executeAddToCart(productId, variantId);
       }
     }
 
     async function handleDiscountSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('claimDiscountBtn');
-      btn.innerText = "Claiming...";
+      btn.innerText = 'Claiming...';
       btn.disabled = true;
 
       const name = document.getElementById('leadName').value.trim();
       const email = document.getElementById('leadEmail').value.trim().toLowerCase();
-      
+
       localStorage.setItem('oga_user_name', name);
       localStorage.setItem('oga_user_email', email);
-      
-      const { error } = await db.from('customers').upsert([{ email: email, first_name: name }]);
-      
-      btn.innerText = "Claim My Discount";
+
+      await db.from('customers').upsert([{ email: email, first_name: name }]);
+
+      btn.innerText = 'Claim My Discount';
       btn.disabled = false;
 
       document.getElementById('discountModal').classList.add('hidden');
       document.getElementById('discountModal').classList.remove('flex');
-      
-      showAlert("Voucher Dispatched! 🎉", "Welcome to OgaMarket! Your single-use ₦500 voucher has been generated and sent to " + email);
-      
-      if(pendingCartActionId) {
-        executeAddToCart(pendingCartActionId);
-        pendingCartActionId = null;
+
+      showAlert('Voucher Dispatched! 🎉', 'Welcome to OgaMarket! Your single-use ₦500 voucher has been generated and sent to ' + email);
+
+      if (pendingCartAction) {
+        executeAddToCart(pendingCartAction.productId, pendingCartAction.variantId);
+        pendingCartAction = null;
       }
     }
 
@@ -342,51 +451,140 @@
       sessionStorage.setItem('oga_skipped_discount', 'true');
       document.getElementById('discountModal').classList.add('hidden');
       document.getElementById('discountModal').classList.remove('flex');
-      
-      if(pendingCartActionId) {
-        executeAddToCart(pendingCartActionId);
-        pendingCartActionId = null;
+
+      if (pendingCartAction) {
+        executeAddToCart(pendingCartAction.productId, pendingCartAction.variantId);
+        pendingCartAction = null;
       }
     }
 
-    function executeAddToCart(id) {
-      const item = catalog.find(p => String(p.id) === String(id));
+    function executeAddToCart(productId, variantId = null) {
+      const item = catalog.find(p => String(p.id) === String(productId));
       if (!item) return;
-      const existing = cart.find(c => String(c.id) === String(id));
-      if (existing) existing.quantity += 1; else cart.push({ ...item, quantity: 1 });
-      
-      saveCart(); updateCartUI(); renderProducts(); refreshDetailsButton();
+
+      let chosenVariant = null;
+      if (variantId && Array.isArray(item.variants)) {
+        chosenVariant = item.variants.find(v => String(v.id) === String(variantId)) || null;
+      }
+
+      const key = makeCartKey(item.id, chosenVariant ? chosenVariant.id : null);
+      const existing = cart.find(c => c.cartKey === key);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          cartKey: key,
+          name: item.name,
+          image: item.image,
+          gauge: chosenVariant ? chosenVariant.name : item.gauge,
+          selected_variant: chosenVariant ? chosenVariant.name : null,
+          variant_id: chosenVariant ? chosenVariant.id : null,
+          price: chosenVariant ? Number(chosenVariant.price) : Number(item.price),
+          quantity: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      refreshDetailsModalView();
       syncAbandonedCart();
-      
+
       const badge = document.getElementById('cartCountBadge');
-      badge.classList.remove('badge-pop'); void badge.offsetWidth; badge.classList.add('badge-pop');
+      badge.classList.remove('badge-pop');
+      void badge.offsetWidth;
+      badge.classList.add('badge-pop');
     }
 
-    function updateQuantity(id, delta, e) {
-      if(e) e.stopPropagation();
-      const index = cart.findIndex(c => String(c.id) === String(id));
+    function updateQuantityByKey(cartKey, delta, e = null) {
+      if (e) e.stopPropagation();
+      const index = cart.findIndex(c => c.cartKey === cartKey);
       if (index > -1) {
         cart[index].quantity += delta;
         if (cart[index].quantity <= 0) cart.splice(index, 1);
       }
-      saveCart(); updateCartUI(); renderProducts(); refreshDetailsButton();
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      refreshDetailsModalView();
       syncAbandonedCart();
     }
 
     async function syncAbandonedCart() {
       const email = localStorage.getItem('oga_user_email');
-      if(!email) return;
+      if (!email) return;
       await db.from('abandoned_carts').delete().eq('email', email);
-      if(cart.length > 0) {
+      if (cart.length > 0) {
         await db.from('abandoned_carts').insert([{ email: email, cart_data: cart }]);
       }
     }
 
-    function saveCart() { localStorage.setItem('ogamarket_cart', JSON.stringify(cart)); }
+    function saveCart() {
+      localStorage.setItem('ogamarket_cart', JSON.stringify(cart));
+    }
+
+    function getOrderCalculations() {
+      const subtotal = cart.reduce((acc, cur) => acc + (Number(cur.price) * Number(cur.quantity)), 0);
+      const markupPercent = Number(storeSettings.order_markup_percent) || 0;
+      const markupAmount = markupPercent > 0 ? Math.round(subtotal * (markupPercent / 100)) : 0;
+
+      const selectedZoneId = document.getElementById('custDestination')?.value;
+      const selectedZone = storeSettings.delivery_zones.find(z => String(z.id) === String(selectedZoneId))
+        || storeSettings.delivery_zones[0]
+        || { id: 'standard', label: 'Standard Dispatch', fee: 2500 };
+
+      const deliveryFee = cart.length > 0 ? (Number(selectedZone.fee) || 0) : 0;
+      const finalPayable = Math.max(0, subtotal + markupAmount + deliveryFee - appliedDiscount);
+
+      return {
+        subtotal,
+        markupPercent,
+        markupAmount,
+        selectedZone,
+        deliveryFee,
+        finalPayable
+      };
+    }
+
+    function refreshCheckoutBreakdown() {
+      const calc = getOrderCalculations();
+      document.getElementById('coSubtotal').innerHTML = '&#8358;' + calc.subtotal.toLocaleString();
+      document.getElementById('coDeliveryFee').innerHTML = '&#8358;' + calc.deliveryFee.toLocaleString();
+
+      const markupRow = document.getElementById('coMarkupRow');
+      if (calc.markupPercent > 0 && calc.markupAmount > 0) {
+        markupRow.classList.remove('hidden');
+        markupRow.classList.add('flex');
+        document.getElementById('coMarkupLabel').innerText = `${storeSettings.order_markup_label} (${calc.markupPercent}%)`;
+        document.getElementById('coMarkupAmount').innerHTML = '&#8358;' + calc.markupAmount.toLocaleString();
+      } else {
+        markupRow.classList.add('hidden');
+        markupRow.classList.remove('flex');
+      }
+
+      const discountRow = document.getElementById('coDiscountRow');
+      if (appliedDiscount > 0) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('coDiscountAmount').innerHTML = '-&#8358;' + appliedDiscount.toLocaleString();
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      document.getElementById('coTotalPayable').innerHTML = '&#8358;' + calc.finalPayable.toLocaleString();
+      const submitBtn = document.getElementById('submitOrderBtn');
+      if (!submitBtn.disabled) {
+        submitBtn.innerHTML = `Pay &#8358;${calc.finalPayable.toLocaleString()} with Paystack`;
+      }
+    }
 
     function updateCartUI() {
       document.getElementById('cartCountBadge').innerText = cart.reduce((acc, cur) => acc + (cur.quantity || 1), 0);
       const container = document.getElementById('cartItemsContainer');
+
       if (cart.length === 0) {
         container.innerHTML = `<div class="text-center py-12 text-slate-400"><p class="text-sm">Your shopping bag is empty.</p></div>`;
         document.getElementById('checkoutTriggerBtn').disabled = true;
@@ -395,17 +593,17 @@
         container.innerHTML = cart.map(item => `
           <div class="flex justify-between items-center py-3 border-b border-slate-100 last:border-0 gap-3">
             <div class="flex items-center gap-3 flex-1 cursor-pointer hover:bg-slate-50 p-1 -ml-1 rounded-lg transition" onclick="closeCart(); openDetails('${item.id}');">
-              <img src="${item.image}" alt="${item.name}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover border border-slate-200 flex-shrink-0" />
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover border border-slate-200 flex-shrink-0" />
               <div>
-                <p class="font-bold text-sm text-slate-900 line-clamp-1">${item.name}</p>
-                <p class="text-[11px] text-slate-500">${item.gauge}</p>
+                <p class="font-bold text-sm text-slate-900 line-clamp-1">${escapeHtml(item.name)}</p>
+                <p class="text-[11px] text-slate-500">${escapeHtml(item.selected_variant || item.gauge)}</p>
                 <p class="text-xs font-mono text-brandGreen font-bold mt-0.5">&#8358;${Number(item.price).toLocaleString()}</p>
               </div>
             </div>
             <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-lg flex-shrink-0">
-              <button type="button" onclick="updateQuantity('${item.id}', -1, event)" class="w-7 h-7 bg-white rounded font-bold shadow-sm active:bg-slate-50 cursor-pointer">-</button>
-              <span class="font-mono text-sm font-bold w-4 text-center">${item.quantity}</span>
-              <button type="button" onclick="updateQuantity('${item.id}', 1, event)" class="w-7 h-7 bg-white rounded font-bold shadow-sm active:bg-slate-50 cursor-pointer">+</button>
+              <button type="button" onclick="updateQuantityByKey('${item.cartKey}', -1, event)" class="w-7 h-7 bg-white rounded font-bold shadow-sm active:bg-slate-50 cursor-pointer">-</button>
+              <span class="font-mono text-sm font-bold w-5 text-center">${item.quantity}</span>
+              <button type="button" onclick="updateQuantityByKey('${item.cartKey}', 1, event)" class="w-7 h-7 bg-white rounded font-bold shadow-sm active:bg-slate-50 cursor-pointer">+</button>
             </div>
           </div>
         `).join('');
@@ -413,7 +611,7 @@
         document.getElementById('checkoutTriggerBtn').classList.remove('opacity-50', 'pointer-events-none');
       }
 
-      const rawSubtotal = cart.reduce((acc, cur) => acc + (cur.price * cur.quantity), 0);
+      const rawSubtotal = cart.reduce((acc, cur) => acc + (Number(cur.price) * Number(cur.quantity)), 0);
       const discountRow = document.getElementById('cartDiscountRow');
       if (appliedDiscount > 0) {
         discountRow.classList.remove('hidden');
@@ -426,6 +624,7 @@
 
       const finalSubtotal = Math.max(0, rawSubtotal - appliedDiscount);
       document.getElementById('cartSubtotalText').innerHTML = '&#8358;' + finalSubtotal.toLocaleString();
+      refreshCheckoutBreakdown();
     }
 
     async function validatePromoCode() {
@@ -433,105 +632,160 @@
       const email = document.getElementById('custEmail').value.trim().toLowerCase();
       const feedback = document.getElementById('promoFeedback');
 
-      feedback.className = "text-xs mt-1.5 block";
-
       if (!email) {
-        feedback.innerText = "Please enter your Email Address above before applying a voucher.";
-        feedback.className = "text-xs mt-1.5 block text-brandRed font-bold";
+        feedback.innerText = 'Please enter your Email Address above before applying a voucher.';
+        feedback.className = 'text-xs mt-1.5 block text-brandRed font-bold';
         return;
       }
       if (!code) {
-        feedback.innerText = "Please enter your voucher code.";
-        feedback.className = "text-xs mt-1.5 block text-brandRed font-bold";
+        feedback.innerText = 'Please enter your voucher code.';
+        feedback.className = 'text-xs mt-1.5 block text-brandRed font-bold';
         return;
       }
 
       const { data, error } = await db.from('promo_codes').select('*').eq('code', code).single();
 
       if (error || !data) {
-        feedback.innerText = "Invalid promo code.";
-        feedback.className = "text-xs mt-1.5 block text-brandRed font-bold";
+        feedback.innerText = 'Invalid promo code.';
+        feedback.className = 'text-xs mt-1.5 block text-brandRed font-bold';
         return;
       }
       if (data.email.toLowerCase() !== email) {
-        feedback.innerText = "This voucher is only valid for the email it was issued to.";
-        feedback.className = "text-xs mt-1.5 block text-brandRed font-bold";
+        feedback.innerText = 'This voucher is only valid for the email it was issued to.';
+        feedback.className = 'text-xs mt-1.5 block text-brandRed font-bold';
         return;
       }
       if (data.is_used) {
-        feedback.innerText = "This promo code has already been redeemed.";
-        feedback.className = "text-xs mt-1.5 block text-brandRed font-bold";
+        feedback.innerText = 'This promo code has already been redeemed.';
+        feedback.className = 'text-xs mt-1.5 block text-brandRed font-bold';
         return;
       }
 
       appliedDiscount = Number(data.discount_amount);
       validatedPromoCode = data.code;
       feedback.innerText = `Promo code applied! ₦${appliedDiscount.toLocaleString()} deducted.`;
-      feedback.className = "text-xs mt-1.5 block text-brandGreen font-bold";
+      feedback.className = 'text-xs mt-1.5 block text-brandGreen font-bold';
       updateCartUI();
     }
 
     function openDetails(id) {
       const item = catalog.find(p => String(p.id) === String(id));
-      if(!item) return;
+      if (!item) return;
       detailsIdOpened = id;
-      
+
+      const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+      activeVariantId = hasVariants ? item.variants[0].id : null;
+
       const imagesContainer = document.getElementById('detailsImages');
       let allImages = [item.image];
-      if(item.extra_images && Array.isArray(item.extra_images)) {
+      if (item.extra_images && Array.isArray(item.extra_images)) {
         allImages = allImages.concat(item.extra_images);
       }
-      imagesContainer.innerHTML = allImages.map(img => `<img src="${img}" class="h-48 w-4/5 object-cover rounded-xl snap-center flex-shrink-0" />`).join('');
-      
+      imagesContainer.innerHTML = allImages.map(img =>
+        `<img src="${escapeHtml(img)}" alt="${escapeHtml(item.name)}" class="h-48 w-4/5 object-cover rounded-xl snap-center flex-shrink-0" />`
+      ).join('');
+
       document.getElementById('detailsName').innerText = item.name;
-      document.getElementById('detailsGauge').innerText = item.gauge;
-      document.getElementById('detailsPrice').innerHTML = '&#8358;' + Number(item.price).toLocaleString();
-      document.getElementById('detailsDesc').innerText = item.description || "No description provided.";
-      
-      refreshDetailsButton();
-      
+      document.getElementById('detailsDesc').innerText = item.description || 'Freshly sourced from trusted open-market sellers.';
+
+      refreshDetailsModalView();
+
       document.getElementById('detailsModal').classList.remove('hidden');
       document.getElementById('detailsModal').classList.add('flex');
     }
 
-    function refreshDetailsButton() {
-      if(!detailsIdOpened) return;
-      const cartItem = cart.find(c => String(c.id) === String(detailsIdOpened));
+    function selectDetailsVariant(variantId) {
+      activeVariantId = variantId;
+      refreshDetailsModalView();
+    }
+
+    function refreshDetailsModalView() {
+      if (!detailsIdOpened) return;
+      const item = catalog.find(p => String(p.id) === String(detailsIdOpened));
+      if (!item) return;
+
+      const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+      const variantsWrap = document.getElementById('detailsVariantsWrap');
+      const variantsList = document.getElementById('detailsVariantsList');
+
+      let currentPrice = Number(item.price);
+      let currentGauge = item.gauge;
+
+      if (hasVariants) {
+        variantsWrap.classList.remove('hidden');
+        const chosen = item.variants.find(v => String(v.id) === String(activeVariantId)) || item.variants[0];
+        activeVariantId = chosen.id;
+        currentPrice = Number(chosen.price);
+        currentGauge = chosen.name;
+
+        variantsList.innerHTML = item.variants.map(v => {
+          const isSelected = String(v.id) === String(activeVariantId);
+          const vKey = makeCartKey(item.id, v.id);
+          const vCart = cart.find(c => c.cartKey === vKey);
+          const vQtyBadge = vCart ? `<span class="bg-brandGold text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full ml-2">${vCart.quantity} in bag</span>` : '';
+
+          return `
+            <button type="button" onclick="selectDetailsVariant('${v.id}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition cursor-pointer ${isSelected ? 'border-brandGreen bg-emerald-50/70 ring-1 ring-brandGreen' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}">
+              <span class="font-bold text-xs text-slate-800">${escapeHtml(v.name)}${vQtyBadge}</span>
+              <span class="font-mono font-extrabold text-sm text-brandGreen">&#8358;${Number(v.price).toLocaleString()}</span>
+            </button>
+          `;
+        }).join('');
+      } else {
+        variantsWrap.classList.add('hidden');
+        variantsList.innerHTML = '';
+      }
+
+      document.getElementById('detailsGauge').innerText = currentGauge;
+      document.getElementById('detailsPrice').innerHTML = '&#8358;' + currentPrice.toLocaleString();
+
+      const activeKey = makeCartKey(item.id, hasVariants ? activeVariantId : null);
+      const cartItem = cart.find(c => c.cartKey === activeKey);
       const qty = cartItem ? cartItem.quantity : 0;
-      
+
       let btnHtml = '';
-      if(qty > 0) {
+      if (qty > 0) {
         btnHtml = `
           <div class="flex items-center justify-between bg-brandGreen text-white rounded-xl overflow-hidden shadow-sm h-12 w-full">
-            <button type="button" onclick="updateQuantity('${detailsIdOpened}', -1, event)" class="w-16 h-full font-bold hover:bg-brandGreenDark transition active:scale-95 text-lg">-</button>
+            <button type="button" onclick="updateQuantityByKey('${activeKey}', -1, event)" class="w-16 h-full font-bold hover:bg-brandGreenDark transition active:scale-95 text-lg">-</button>
             <span class="font-bold text-base pointer-events-none">${qty} in Bag</span>
-            <button type="button" onclick="updateQuantity('${detailsIdOpened}', 1, event)" class="w-16 h-full font-bold hover:bg-brandGreenDark transition active:scale-95 text-lg">+</button>
+            <button type="button" onclick="updateQuantityByKey('${activeKey}', 1, event)" class="w-16 h-full font-bold hover:bg-brandGreenDark transition active:scale-95 text-lg">+</button>
           </div>
         `;
       } else {
-        btnHtml = `<button type="button" onclick="triggerAddToCart('${detailsIdOpened}', event)" class="w-full bg-brandGreen text-white py-3.5 rounded-xl font-bold active:scale-95 transition cursor-pointer">Add to Bag</button>`;
+        const varArg = hasVariants ? `'${activeVariantId}'` : 'null';
+        btnHtml = `<button type="button" onclick="triggerAddToCart('${item.id}', ${varArg}, event)" class="w-full bg-brandGreen text-white py-3.5 rounded-xl font-bold active:scale-95 transition cursor-pointer">Add to Bag &mdash; &#8358;${currentPrice.toLocaleString()}</button>`;
       }
       document.getElementById('detailsActionBtn').innerHTML = btnHtml;
     }
 
-    function closeDetails() { document.getElementById('detailsModal').classList.add('hidden'); document.getElementById('detailsModal').classList.remove('flex'); detailsIdOpened = null; }
+    function closeDetails() {
+      document.getElementById('detailsModal').classList.add('hidden');
+      document.getElementById('detailsModal').classList.remove('flex');
+      detailsIdOpened = null;
+      activeVariantId = null;
+    }
+
     function openCart() { document.getElementById('cartModal').classList.remove('hidden'); }
     function closeCart() { document.getElementById('cartModal').classList.add('hidden'); }
-    
-    function openCheckout() { 
-      closeCart(); 
+
+    function openCheckout() {
+      closeCart();
       const knownEmail = localStorage.getItem('oga_user_email');
       const knownName = localStorage.getItem('oga_user_name');
-      if(knownEmail) document.getElementById('custEmail').value = knownEmail;
-      if(knownName) document.getElementById('custName').value = knownName;
-      
-      document.getElementById('checkoutModal').classList.remove('hidden'); 
-      document.getElementById('checkoutModal').classList.add('flex'); 
-    }
-    
-    function closeCheckout() { document.getElementById('checkoutModal').classList.add('hidden'); document.getElementById('checkoutModal').classList.remove('flex'); }
+      if (knownEmail) document.getElementById('custEmail').value = knownEmail;
+      if (knownName) document.getElementById('custName').value = knownName;
 
-    // PAYSTACK PAYMENT INITIATION
+      refreshCheckoutBreakdown();
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.getElementById('checkoutModal').classList.add('flex');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('flex');
+    }
+
     function handleCheckout(e) {
       e.preventDefault();
       const btn = document.getElementById('submitOrderBtn');
@@ -539,15 +793,12 @@
       const email = document.getElementById('custEmail').value.trim().toLowerCase();
       const name = document.getElementById('custName').value.trim();
       const whatsapp = document.getElementById('custWhatsApp').value.trim();
-      const destination = document.getElementById('custDestination').value;
       const address = document.getElementById('custAddress').value.trim();
 
-      const rawSubtotal = cart.reduce((acc, cur) => acc + (cur.price * cur.quantity), 0);
-      const deliveryFee = destination === 'lagos' ? 2500 : 6500;
-      const finalPayable = Math.max(0, (rawSubtotal + deliveryFee) - appliedDiscount);
+      const calc = getOrderCalculations();
 
       if (typeof PaystackPop === 'undefined') {
-        showAlert("Connection Error", "Paystack failed to load. Please check your internet connection.", true);
+        showAlert('Connection Error', 'Paystack failed to load. Please check your internet connection.', true);
         return;
       }
 
@@ -563,7 +814,7 @@
       `;
 
       try {
-        if(!localStorage.getItem('oga_user_email')) {
+        if (!localStorage.getItem('oga_user_email')) {
           localStorage.setItem('oga_user_email', email);
           localStorage.setItem('oga_user_name', name);
           db.from('customers').upsert([{ email: email, first_name: name }]).then();
@@ -572,53 +823,51 @@
         const handler = PaystackPop.setup({
           key: PAYSTACK_PUBLIC_KEY,
           email: email,
-          amount: Math.round(finalPayable * 100),
+          amount: Math.round(calc.finalPayable * 100),
           currency: 'NGN',
           metadata: {
             custom_fields: [
-              { display_name: "Customer Name", variable_name: "customer_name", value: name },
-              { display_name: "WhatsApp Number", variable_name: "whatsapp", value: whatsapp }
+              { display_name: 'Customer Name', variable_name: 'customer_name', value: name },
+              { display_name: 'WhatsApp Number', variable_name: 'whatsapp', value: whatsapp },
+              { display_name: 'Delivery Zone', variable_name: 'delivery_zone', value: calc.selectedZone.label }
             ]
           },
           callback: function(response) {
-            onPaystackSuccess(response, { email, name, whatsapp, destination, address });
+            onPaystackSuccess(response, { email, name, whatsapp, address, calc });
           },
           onClose: function() {
-            btn.innerHTML = "Pay with Paystack";
             btn.disabled = false;
-            showAlert("Payment Cancelled", "Your shopping bag has been saved.");
+            refreshCheckoutBreakdown();
+            showAlert('Payment Cancelled', 'Your shopping bag has been saved.');
           }
         });
 
         handler.openIframe();
       } catch (err) {
-        btn.innerHTML = "Pay with Paystack";
         btn.disabled = false;
-        showAlert("Paystack Error", err.message || "Failed to initialize payment gateway.", true);
+        refreshCheckoutBreakdown();
+        showAlert('Paystack Error', err.message || 'Failed to initialize payment gateway.', true);
       }
     }
 
-    // ORDER PERSISTENCE HANDLER
     async function onPaystackSuccess(response, orderDetails) {
       const btn = document.getElementById('submitOrderBtn');
-      btn.innerHTML = `
-        <span class="flex items-center justify-center gap-2">
-          <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          <span>Finalizing Order...</span>
-        </span>
-      `;
+      btn.innerHTML = 'Finalizing Order...';
 
+      const { calc } = orderDetails;
       const newOrder = {
         order_ref: '#OGA-' + Math.floor(10000 + Math.random() * 90000),
         email: orderDetails.email,
         customer_name: orderDetails.name,
         whatsapp: orderDetails.whatsapp,
-        destination: orderDetails.destination,
+        destination: calc.selectedZone.label,
         delivery_address: orderDetails.address,
         items: cart,
+        subtotal_amount: calc.subtotal,
+        order_markup_percent: calc.markupPercent,
+        order_markup_amount: calc.markupAmount,
+        delivery_fee: calc.deliveryFee,
+        total_amount: calc.finalPayable,
         status: 'Sourcing in Market',
         payment_status: 'Paid',
         payment_ref: response.reference,
@@ -627,9 +876,8 @@
       };
 
       const { error } = await db.from('orders').insert([newOrder]);
-
       if (error) {
-        showAlert("Warning", "Payment recorded, but database returned: " + error.message, true);
+        showAlert('Warning', 'Payment recorded, but database returned: ' + error.message, true);
       }
 
       if (validatedPromoCode) {
@@ -643,7 +891,7 @@
       updateCartUI();
       renderProducts();
       closeCheckout();
-      window.location.href = "track?email=" + encodeURIComponent(orderDetails.email);
+      window.location.href = 'track?email=' + encodeURIComponent(orderDetails.email);
     }
 
     window.addEventListener('DOMContentLoaded', init);
