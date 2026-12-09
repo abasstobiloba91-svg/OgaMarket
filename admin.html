@@ -197,6 +197,62 @@
           </div>
         </section>
 
+        <!-- REAL-TIME CUSTOMER LIVE CHAT DESK -->
+        <section aria-labelledby="liveChatDeskHeading">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="liveChatDeskHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 flex items-center gap-2">
+              <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+              </svg>
+              <span>Live Concierge Chat</span>
+              <span id="adminTotalUnreadBadge" class="hidden bg-brandRed text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
+            </h3>
+          </div>
+
+          <div class="bg-white/95 rounded-2xl border border-white shadow-md overflow-hidden grid grid-cols-1 sm:grid-cols-5 h-[26rem]">
+            <div id="adminChatSessionsList" class="sm:col-span-2 border-b sm:border-b-0 sm:border-r border-slate-200 overflow-y-auto divide-y divide-slate-100 max-h-40 sm:max-h-full">
+              <p class="text-xs text-slate-400 p-4 text-center">No active chats yet.</p>
+            </div>
+
+            <div class="sm:col-span-3 flex flex-col h-full bg-surfaceBg overflow-hidden">
+              <div id="adminChatHeader" class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">Select a customer conversation</span>
+              </div>
+
+              <div id="adminChatMessagesBox" aria-live="polite" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+              <div id="customerTypingForAdmin" aria-live="polite" class="hidden px-4 py-1.5 text-[11px] font-bold text-brandGreen items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 animate-pulse pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01"></path>
+                </svg>
+                <span id="customerTypingText">Customer is typing...</span>
+              </div>
+
+              <form id="adminChatReplyForm" onsubmit="sendAdminChatReply(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                <label for="adminChatInput" class="sr-only">Reply to customer</label>
+                <input
+                  type="text"
+                  id="adminChatInput"
+                  disabled
+                  autocomplete="off"
+                  oninput="notifyAdminTyping()"
+                  placeholder="Select a chat to reply..."
+                  class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 outline-none focus:border-brandGreen disabled:opacity-50"
+                />
+                <button
+                  type="submit"
+                  id="adminChatSendBtn"
+                  disabled
+                  aria-label="Send reply"
+                  class="bg-brandGreen hover:bg-brandGreenDark text-white px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer transition active:scale-95 disabled:opacity-50"
+                >
+                  Send
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
         <!-- BACKEND CHECKOUT RULES: BANK ACCOUNT, TRANSPORT FEES & ORDER MARKUP -->
         <section aria-labelledby="checkoutRulesHeading">
           <h3 id="checkoutRulesHeading" class="font-extrabold text-sm uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-2">
@@ -870,6 +926,7 @@
         document.getElementById('signedInStaffEmail').innerText = `Signed in as ${staffEmail}`;
       }
       fetchAdminData();
+      initAdminLiveChat();
     }
 
     async function handleAdminLogin(e) {
@@ -897,6 +954,8 @@
     }
 
     async function logoutAdmin(isManual = false) {
+      if (adminInboxChannel) { db.removeChannel(adminInboxChannel); adminInboxChannel = null; }
+      if (adminActiveRoomChannel) { db.removeChannel(adminActiveRoomChannel); adminActiveRoomChannel = null; }
       await db.auth.signOut();
       localStorage.removeItem('oga_admin_auth_time');
       document.getElementById('adminPassword').value = '';
@@ -1957,6 +2016,193 @@
       });
     }
 
+  let adminChatSessions = [];
+    let selectedAdminSessionId = null;
+    let adminInboxChannel = null;
+    let adminActiveRoomChannel = null;
+    let customerTypingTimer = null;
+    let lastAdminTypingSent = 0;
+
+    async function initAdminLiveChat() {
+      await loadAdminChatSessions();
+
+      if (adminInboxChannel) db.removeChannel(adminInboxChannel);
+      adminInboxChannel = db
+        .channel('admin_chat_inbox_global')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'chat_sessions' }, () => {
+          loadAdminChatSessions();
+        })
+        .subscribe();
+    }
+
+    async function loadAdminChatSessions() {
+      const { data } = await db
+        .from('chat_sessions')
+        .select('*')
+        .order('updated_at', { ascending: false });
+
+      adminChatSessions = data || [];
+      renderAdminChatSessionsList();
+    }
+
+    function renderAdminChatSessionsList() {
+      const listEl = document.getElementById('adminChatSessionsList');
+      const totalUnread = adminChatSessions.reduce((sum, s) => {
+        if (s.id === selectedAdminSessionId) return sum;
+        return sum + (Number(s.unread_for_admin) || 0);
+      }, 0);
+
+      const badge = document.getElementById('adminTotalUnreadBadge');
+      if (totalUnread > 0) {
+        badge.innerText = totalUnread;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (adminChatSessions.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 p-4 text-center">No customer chats yet.</p>';
+        return;
+      }
+
+      listEl.innerHTML = adminChatSessions.map(s => {
+        const isSelected = s.id === selectedAdminSessionId;
+        const unread = isSelected ? 0 : (Number(s.unread_for_admin) || 0);
+        return `
+          <button
+            type="button"
+            onclick="openAdminChatThread('${s.id}')"
+            class="w-full text-left p-3.5 hover:bg-slate-50 transition cursor-pointer flex items-start justify-between gap-2 ${isSelected ? 'bg-emerald-50/70 border-l-4 border-brandGreen' : ''}"
+          >
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(s.customer_name)}</p>
+              <p class="text-[10px] text-slate-400 truncate">${escapeHtml(s.customer_email)}</p>
+              <p class="text-[11px] text-slate-600 truncate mt-1">${escapeHtml(s.last_message || 'Started a conversation')}</p>
+            </div>
+            ${unread > 0 ? `<span class="bg-brandGreen text-white text-[10px] font-black px-2 py-0.5 rounded-full flex-shrink-0">${unread}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function openAdminChatThread(sessionId) {
+      selectedAdminSessionId = sessionId;
+      const session = adminChatSessions.find(s => s.id === sessionId);
+      if (!session) return;
+
+      document.getElementById('adminChatHeader').innerHTML = `
+        <div class="min-w-0">
+          <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(session.customer_name)}</p>
+          <p class="text-[10px] text-slate-500 truncate">${escapeHtml(session.customer_email)}</p>
+        </div>
+      `;
+
+      const input = document.getElementById('adminChatInput');
+      const sendBtn = document.getElementById('adminChatSendBtn');
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.placeholder = `Reply to ${session.customer_name}...`;
+
+      session.unread_for_admin = 0;
+      renderAdminChatSessionsList();
+      db.from('chat_sessions').update({ unread_for_admin: 0 }).eq('id', sessionId).then();
+
+      const { data: msgs } = await db
+        .from('chat_messages')
+        .select('*')
+        .eq('session_id', sessionId)
+        .order('created_at', { ascending: true });
+
+      const box = document.getElementById('adminChatMessagesBox');
+      box.innerHTML = '';
+      (msgs || []).forEach(m => appendAdminChatBubble(m));
+      box.scrollTop = box.scrollHeight;
+
+      if (adminActiveRoomChannel) db.removeChannel(adminActiveRoomChannel);
+      adminActiveRoomChannel = db
+        .channel('chat_room_' + sessionId, { config: { broadcast: { self: false } } })
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: 'session_id=eq.' + sessionId },
+          (payload) => {
+            appendAdminChatBubble(payload.new);
+            box.scrollTop = box.scrollHeight;
+            if (payload.new.sender_role === 'customer') {
+              hideCustomerTypingForAdmin();
+              db.from('chat_sessions').update({ unread_for_admin: 0 }).eq('id', sessionId).then();
+            }
+          }
+        )
+        .on('broadcast', { event: 'typing' }, (payload) => {
+          if (payload.payload?.sender === 'customer') {
+            showCustomerTypingForAdmin(session.customer_name);
+          }
+        })
+        .subscribe();
+    }
+
+    function appendAdminChatBubble(msg) {
+      if (document.getElementById('amsg-' + msg.id)) return;
+      const box = document.getElementById('adminChatMessagesBox');
+      const isStaff = msg.sender_role === 'admin';
+      const timeStr = new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const div = document.createElement('div');
+      div.id = 'amsg-' + msg.id;
+      div.className = 'flex flex-col ' + (isStaff ? 'items-end' : 'items-start');
+      div.innerHTML = `
+        <div class="${isStaff ? 'bg-brandGreen text-white rounded-2xl rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-bl-sm'} px-3.5 py-2 max-w-[82%] text-xs leading-relaxed shadow-sm break-words">
+          ${escapeHtml(msg.body)}
+        </div>
+        <span class="text-[10px] text-slate-400 mt-0.5 px-1">${timeStr}</span>
+      `;
+      box.appendChild(div);
+    }
+
+    async function sendAdminChatReply(e) {
+      e.preventDefault();
+      if (!selectedAdminSessionId) return;
+      const input = document.getElementById('adminChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      const { data, error } = await db
+        .from('chat_messages')
+        .insert([{ session_id: selectedAdminSessionId, sender_role: 'admin', body: text }])
+        .select()
+        .single();
+
+      if (!error && data) {
+        appendAdminChatBubble(data);
+        const box = document.getElementById('adminChatMessagesBox');
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function notifyAdminTyping() {
+      if (!adminActiveRoomChannel || !selectedAdminSessionId) return;
+      const now = Date.now();
+      if (now - lastAdminTypingSent < 1200) return;
+      lastAdminTypingSent = now;
+      adminActiveRoomChannel.send({ type: 'broadcast', event: 'typing', payload: { sender: 'admin' } });
+    }
+
+    function showCustomerTypingForAdmin(customerName) {
+      const el = document.getElementById('customerTypingForAdmin');
+      document.getElementById('customerTypingText').innerText = `${customerName || 'Customer'} is typing...`;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (customerTypingTimer) clearTimeout(customerTypingTimer);
+      customerTypingTimer = setTimeout(hideCustomerTypingForAdmin, 2600);
+    }
+
+    function hideCustomerTypingForAdmin() {
+      const el = document.getElementById('customerTypingForAdmin');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+    
     window.addEventListener('DOMContentLoaded', checkAdminSession);
   </script>
 </body>
