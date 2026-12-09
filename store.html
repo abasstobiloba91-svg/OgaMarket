@@ -376,10 +376,88 @@
     </div>
   </div>
 
-  <button type="button" aria-label="Chat with OgaMarket Concierge" class="fixed bottom-20 sm:bottom-8 right-4 sm:right-8 bg-black text-white p-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-transform z-40 flex items-center gap-2 cursor-pointer" onclick="showAlert('OgaMarket Concierge', 'Our market concierge line is active on WhatsApp: +234 800 OGAMARKET')">
-    <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-    <span class="font-bold text-sm hidden sm:inline-block pointer-events-none">Chat with us</span>
+  <button
+    type="button"
+    id="liveChatLauncher"
+    onclick="toggleCustomerChat()"
+    aria-label="Open live concierge chat"
+    class="fixed bottom-20 sm:bottom-8 right-4 sm:right-8 bg-brandGreen hover:bg-brandGreenDark text-white p-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all z-40 flex items-center gap-2 cursor-pointer"
+  >
+    <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+    </svg>
+    <span class="font-bold text-sm hidden sm:inline-block pointer-events-none">Live Concierge</span>
+    <span id="custChatUnreadBadge" class="hidden bg-brandGold text-slate-900 text-[11px] font-black px-2 py-0.5 rounded-full">0</span>
   </button>
+
+  <aside
+    id="customerChatDrawer"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="conciergeChatTitle"
+    class="fixed bottom-20 sm:bottom-24 right-4 sm:right-8 w-[calc(100vw-2rem)] max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 z-[95] hidden flex-col overflow-hidden"
+  >
+    <header class="bg-brandGreen text-white px-5 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandGold opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brandGold"></span>
+        </span>
+        <div>
+          <h2 id="conciergeChatTitle" class="text-sm font-extrabold leading-tight">OgaMarket Concierge</h2>
+          <p class="text-[11px] text-emerald-100 font-medium">Real-time market support</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleCustomerChat()" aria-label="Minimize chat" class="text-emerald-100 hover:text-white p-1 cursor-pointer">
+        <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </header>
+
+    <form id="chatGuestIntroForm" onsubmit="startCustomerChatSession(event)" class="p-5 space-y-3 bg-slate-50">
+      <p class="text-xs text-slate-600 leading-relaxed">Enter your name and email to chat live with our market desk. No password needed.</p>
+      <div>
+        <label for="chatGuestName" class="sr-only">First Name</label>
+        <input type="text" id="chatGuestName" required placeholder="First Name" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-brandGreen" />
+      </div>
+      <div>
+        <label for="chatGuestEmail" class="sr-only">Email Address</label>
+        <input type="email" id="chatGuestEmail" required placeholder="Email Address" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-brandGreen" />
+      </div>
+      <button type="submit" id="chatStartBtn" class="w-full bg-brandGreen hover:bg-brandGreenDark text-white py-3 rounded-xl font-bold cursor-pointer transition active:scale-95">
+        Start Live Chat
+      </button>
+    </form>
+
+    <div id="chatConversationWrap" class="hidden flex-col h-96">
+      <div id="customerChatMessages" aria-live="polite" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-surfaceBg"></div>
+
+      <div id="adminTypingIndicator" aria-live="polite" class="hidden px-4 py-1.5 bg-surfaceBg text-[11px] font-bold text-brandGreen items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 animate-pulse pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01"></path>
+        </svg>
+        <span>Concierge is typing...</span>
+      </div>
+
+      <form id="customerChatForm" onsubmit="sendCustomerChatMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+        <label for="customerChatInput" class="sr-only">Type a message</label>
+        <input
+          type="text"
+          id="customerChatInput"
+          autocomplete="off"
+          placeholder="Ask about produce, combos, or delivery..."
+          oninput="notifyCustomerTyping()"
+          class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-brandGreen"
+        />
+        <button type="submit" aria-label="Send message" class="bg-brandGreen hover:bg-brandGreenDark text-white p-3 rounded-xl cursor-pointer transition active:scale-95 flex-shrink-0">
+          <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </aside>
 
   <script>
     const supabaseUrl = 'https://pbrrysybqwsqdxuuedci.supabase.co';
@@ -1250,6 +1328,259 @@
       window.location.href = 'track?email=' + encodeURIComponent(orderDetails.email);
     }
 
+    const chatDb = (typeof db !== 'undefined')
+      ? db
+      : window.supabase.createClient(
+          'https://pbrrysybqwsqdxuuedci.supabase.co',
+          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBicnJ5c3licXdzcWR4dXVlZGNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1MzkwOTEsImV4cCI6MjEwOTExNTA5MX0.laJXb1cFo9uiZGydu4_eUCSGzecIkV6RZFmElm21KWM'
+        );
+
+    function escapeChatHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let activeChatSessionId = localStorage.getItem('oga_chat_session_id') || null;
+    let customerChatChannel = null;
+    let adminTypingTimeout = null;
+    let lastCustomerTypingSent = 0;
+    let isCustomerChatOpen = false;
+
+    async function initCustomerLiveChat() {
+      if (activeChatSessionId) {
+        const { data: existingSession } = await chatDb
+          .from('chat_sessions')
+          .select('*')
+          .eq('id', activeChatSessionId)
+          .maybeSingle();
+
+        if (existingSession) {
+          activateCustomerThreadUI(existingSession);
+          return;
+        }
+        localStorage.removeItem('oga_chat_session_id');
+        activeChatSessionId = null;
+      }
+
+      const savedName = localStorage.getItem('oga_user_name');
+      const savedEmail = localStorage.getItem('oga_user_email');
+      if (savedName) document.getElementById('chatGuestName').value = savedName;
+      if (savedEmail) document.getElementById('chatGuestEmail').value = savedEmail;
+    }
+
+    async function toggleCustomerChat() {
+      const drawer = document.getElementById('customerChatDrawer');
+      isCustomerChatOpen = drawer.classList.contains('hidden');
+
+      if (isCustomerChatOpen) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+
+        if (!activeChatSessionId) {
+          const savedName = localStorage.getItem('oga_user_name');
+          const savedEmail = localStorage.getItem('oga_user_email');
+          if (savedName && savedEmail) {
+            await createOrLoadChatSession(savedName, savedEmail);
+          }
+        } else {
+          clearCustomerUnread();
+          scrollCustomerChatBottom();
+        }
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    async function startCustomerChatSession(e) {
+      e.preventDefault();
+      const name = document.getElementById('chatGuestName').value.trim();
+      const email = document.getElementById('chatGuestEmail').value.trim().toLowerCase();
+      if (!name || !email) return;
+
+      const btn = document.getElementById('chatStartBtn');
+      btn.disabled = true;
+      btn.innerText = 'Connecting...';
+
+      localStorage.setItem('oga_user_name', name);
+      localStorage.setItem('oga_user_email', email);
+      chatDb.from('customers').upsert([{ email: email, first_name: name }]).then();
+
+      await createOrLoadChatSession(name, email);
+
+      btn.disabled = false;
+      btn.innerText = 'Start Live Chat';
+    }
+
+    async function createOrLoadChatSession(name, email) {
+      const { data: existing } = await chatDb
+        .from('chat_sessions')
+        .select('*')
+        .eq('customer_email', email)
+        .order('updated_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      let session = existing;
+      if (!session) {
+        const { data: created, error } = await chatDb
+          .from('chat_sessions')
+          .insert([{ customer_name: name, customer_email: email }])
+          .select()
+          .single();
+        if (error) return;
+        session = created;
+      }
+
+      activeChatSessionId = session.id;
+      localStorage.setItem('oga_chat_session_id', session.id);
+      activateCustomerThreadUI(session);
+    }
+
+    async function activateCustomerThreadUI(session) {
+      document.getElementById('chatGuestIntroForm').classList.add('hidden');
+      const wrap = document.getElementById('chatConversationWrap');
+      wrap.classList.remove('hidden');
+      wrap.classList.add('flex');
+
+      updateCustomerUnreadBadge(session.unread_for_customer || 0);
+
+      const { data: msgs } = await chatDb
+        .from('chat_messages')
+        .select('*')
+        .eq('session_id', session.id)
+        .order('created_at', { ascending: true });
+
+      const ctn = document.getElementById('customerChatMessages');
+      ctn.innerHTML = `
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-3 text-xs text-slate-600 shadow-sm">
+          Welcome to OgaMarket Concierge. Send a message and our market desk will reply right here in real time.
+        </div>
+      `;
+      (msgs || []).forEach(m => appendCustomerChatBubble(m));
+      scrollCustomerChatBottom();
+
+      if (isCustomerChatOpen) clearCustomerUnread();
+      subscribeCustomerRealtime(session.id);
+    }
+
+    function subscribeCustomerRealtime(sessionId) {
+      if (customerChatChannel) chatDb.removeChannel(customerChatChannel);
+
+      customerChatChannel = chatDb
+        .channel('chat_room_' + sessionId, { config: { broadcast: { self: false } } })
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: 'session_id=eq.' + sessionId },
+          (payload) => {
+            appendCustomerChatBubble(payload.new);
+            scrollCustomerChatBottom();
+            if (payload.new.sender_role === 'admin') {
+              hideAdminTyping();
+              if (isCustomerChatOpen) {
+                clearCustomerUnread();
+              } else {
+                const badge = document.getElementById('custChatUnreadBadge');
+                updateCustomerUnreadBadge((parseInt(badge.innerText, 10) || 0) + 1);
+              }
+            }
+          }
+        )
+        .on('broadcast', { event: 'typing' }, (payload) => {
+          if (payload.payload?.sender === 'admin') showAdminTyping();
+        })
+        .subscribe();
+    }
+
+    function appendCustomerChatBubble(msg) {
+      if (document.getElementById('cmsg-' + msg.id)) return;
+      const ctn = document.getElementById('customerChatMessages');
+      const isMe = msg.sender_role === 'customer';
+      const timeStr = new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const div = document.createElement('div');
+      div.id = 'cmsg-' + msg.id;
+      div.className = 'flex flex-col ' + (isMe ? 'items-end' : 'items-start');
+      div.innerHTML = `
+        <div class="${isMe ? 'bg-brandGreen text-white rounded-2xl rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-bl-sm'} px-3.5 py-2.5 max-w-[82%] text-xs leading-relaxed shadow-sm break-words">
+          ${escapeChatHtml(msg.body)}
+        </div>
+        <span class="text-[10px] text-slate-400 mt-0.5 px-1">${timeStr}</span>
+      `;
+      ctn.appendChild(div);
+    }
+
+    async function sendCustomerChatMessage(e) {
+      e.preventDefault();
+      if (!activeChatSessionId) return;
+      const input = document.getElementById('customerChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      const { data, error } = await chatDb
+        .from('chat_messages')
+        .insert([{ session_id: activeChatSessionId, sender_role: 'customer', body: text }])
+        .select()
+        .single();
+
+      if (!error && data) {
+        appendCustomerChatBubble(data);
+        scrollCustomerChatBottom();
+      }
+    }
+
+    function notifyCustomerTyping() {
+      if (!customerChatChannel || !activeChatSessionId) return;
+      const now = Date.now();
+      if (now - lastCustomerTypingSent < 1200) return;
+      lastCustomerTypingSent = now;
+      customerChatChannel.send({ type: 'broadcast', event: 'typing', payload: { sender: 'customer' } });
+    }
+
+    function showAdminTyping() {
+      const el = document.getElementById('adminTypingIndicator');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      scrollCustomerChatBottom();
+      if (adminTypingTimeout) clearTimeout(adminTypingTimeout);
+      adminTypingTimeout = setTimeout(hideAdminTyping, 2600);
+    }
+
+    function hideAdminTyping() {
+      const el = document.getElementById('adminTypingIndicator');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    async function clearCustomerUnread() {
+      if (!activeChatSessionId) return;
+      updateCustomerUnreadBadge(0);
+      await chatDb.from('chat_sessions').update({ unread_for_customer: 0 }).eq('id', activeChatSessionId);
+    }
+
+    function updateCustomerUnreadBadge(count) {
+      const badge = document.getElementById('custChatUnreadBadge');
+      if (count > 0 && !isCustomerChatOpen) {
+        badge.innerText = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.innerText = '0';
+        badge.classList.add('hidden');
+      }
+    }
+
+    function scrollCustomerChatBottom() {
+      const ctn = document.getElementById('customerChatMessages');
+      if (ctn) ctn.scrollTop = ctn.scrollHeight;
+    }
+
+    window.addEventListener('DOMContentLoaded', initCustomerLiveChat);
+    
     window.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
