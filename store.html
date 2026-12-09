@@ -380,13 +380,13 @@
     type="button"
     id="liveChatLauncher"
     onclick="toggleCustomerChat()"
-    aria-label="Open live concierge chat"
+    aria-label="Open live support chat"
     class="fixed bottom-20 sm:bottom-8 right-4 sm:right-8 bg-brandGreen hover:bg-brandGreenDark text-white p-4 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all z-40 flex items-center gap-2 cursor-pointer"
   >
     <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
     </svg>
-    <span class="font-bold text-sm hidden sm:inline-block pointer-events-none">Live Concierge</span>
+    <span class="font-bold text-sm hidden sm:inline-block pointer-events-none">Live Support</span>
     <span id="custChatUnreadBadge" class="hidden bg-brandGold text-slate-900 text-[11px] font-black px-2 py-0.5 rounded-full">0</span>
   </button>
 
@@ -404,7 +404,7 @@
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brandGold"></span>
         </span>
         <div>
-          <h2 id="conciergeChatTitle" class="text-sm font-extrabold leading-tight">OgaMarket Concierge</h2>
+          <h2 id="conciergeChatTitle" class="text-sm font-extrabold leading-tight">OgaMarket Support</h2>
           <p class="text-[11px] text-emerald-100 font-medium">Real-time market support</p>
         </div>
       </div>
@@ -437,7 +437,7 @@
         <svg class="w-3.5 h-3.5 animate-pulse pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01"></path>
         </svg>
-        <span>Concierge is typing...</span>
+        <span>support is typing...</span>
       </div>
 
       <form id="customerChatForm" onsubmit="sendCustomerChatMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
@@ -1458,7 +1458,7 @@
       const ctn = document.getElementById('customerChatMessages');
       ctn.innerHTML = `
         <div class="bg-white border border-slate-200/80 rounded-2xl p-3 text-xs text-slate-600 shadow-sm">
-          Welcome to OgaMarket Concierge. Send a message and our market desk will reply right here in real time.
+          Welcome to OgaMarket Support. Send a message and our market desk will reply right here in real time.
         </div>
       `;
       (msgs || []).forEach(m => appendCustomerChatBubble(m));
